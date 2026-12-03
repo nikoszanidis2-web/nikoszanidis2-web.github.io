@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikos Kezantzanidis – Bücher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, edel, teuer – wie ein Verlagshaus für gebundene Luxusausgaben
+   IDEA: Goldprägung auf schwarzem Leinen und elfenbeinfarbenem Papier, das Siegel als Exlibris
+   PICTURE: der Autor groß im Halbdunkel, danach das Todesschatten-Buch als Hauptwerk
+   COLOUR and TYPE: Schwarz #0e0d0b, Elfenbein #f7f3ec, Goldprägung #b8925a; Cormorant Garamond + Jost
+   LAYOUT: Bühne in Schwarz, Hauptwerk in Elfenbein, Sammlung, schwarzes Legacy-Regal, Kinder, Über mich, Fußzeile */
+:root{color-scheme:light;--ivory:#f7f3ec;--paper:#fffdf9;--black:#0e0d0b;--ink:#1a1814;--soft:#6b6457;--gold:#b8925a;--goldl:#d9bd8c;--line:#e4dccd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,140px) max(6vw,20px)}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:400;margin:0 0 22px;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:40px;height:1px;background:currentColor}
+.center{text-align:center}.center .eyebrow{justify-content:center}.center .eyebrow::after{content:"";width:40px;height:1px;background:currentColor}
+.link{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;border-bottom:1px solid var(--gold);padding-top:6px;transition:gap .3s,color .3s}
+.link::after{content:"→";letter-spacing:0;font-size:16px}
+.link:hover,.link:focus-visible{gap:20px;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;background:var(--gold);color:var(--black);text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:background .3s}
+.btn:hover,.btn:focus-visible{background:var(--goldl)}
+/* Kopfzeile */
+header{position:fixed;inset:0 0 auto;z-index:9;transition:background .4s,border-color .4s;border-bottom:1px solid transparent;color:var(--ivory)}
+header.on{background:rgb(14 13 11/.94);backdrop-filter:blur(10px);border-color:rgb(184 146 90/.25)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:14px max(6vw,20px);max-width:1360px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.logo span{font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:2px 26px}
+nav a{text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;padding:12px 0;opacity:.82;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--gold)}
+/* Bühne */
+.hero{background:var(--black);color:var(--ivory);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(100svh,920px)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:130px max(6vw,20px) 80px;max-width:680px;margin-left:auto;width:100%}
+.hero h1{font-size:clamp(52px,7vw,104px);font-weight:300;line-height:.98}
+.hero h1 em{display:block;font-style:italic;color:var(--goldl)}
+.hero p{color:#c9c0b0;max-width:30em;margin:28px 0 40px;font-size:18px}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--black) 0%,rgb(14 13 11/.25) 9%,transparent 20%)}
+.eyebrow.motto{text-transform:none;letter-spacing:.02em;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(19px,1.8vw,23px);color:var(--goldl);flex-wrap:wrap;gap:6px 16px}
+.eyebrow.motto span{font-family:Jost,sans-serif;font-style:normal;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center}
+.hero .link{color:var(--ivory)}
+.hero .ph img.seal{inset:auto;height:96px;position:absolute;right:max(4vw,20px);bottom:32px;z-index:2;width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 10px 30px rgb(0 0 0/.5)}
+/* Hauptwerk */
+.feat{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,7vw,110px);align-items:center}
+.feat figure{margin:0;position:relative}
+.feat figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.feat figure::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--gold);z-index:-1}
+.feat h2{font-size:clamp(40px,5vw,66px);font-weight:300}
+.feat .quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(24px,2.4vw,30px);color:var(--gold);margin:18px 0 26px;line-height:1.3}
+.feat p{color:var(--soft);max-width:30em}
+.gal{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(16px,2vw,28px);margin-top:clamp(56px,8vw,120px)}
+.gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+@media(max-width:700px){.gal{grid-template-columns:1fr}.gal img{aspect-ratio:4/3}}
+.btn.soon{cursor:default}.btn.soon:hover{background:var(--gold)}
+.badge{position:absolute;top:22px;right:22px;z-index:2;width:104px;height:104px;border-radius:50%;background:var(--black);color:var(--goldl);display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.1;box-shadow:0 0 0 1px var(--gold) inset,0 0 0 6px var(--black) inset,0 0 0 7px rgb(184 146 90/.6) inset,0 12px 30px rgb(0 0 0/.3)}
+.stage{position:relative}#legacy .stage{aspect-ratio:2/3!important}.stage.photo{padding:0;overflow:hidden;aspect-ratio:2/3!important}#faith .stage.photo{aspect-ratio:4/5!important}.stage.photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}.book:hover .stage.photo img{transform:scale(1.03)}.badge.sm{width:84px;height:84px;font-size:17px;top:auto;bottom:14px;right:14px}
+/* 3D-Bücher (Glaube & Gebet) – freistehend, ohne Hintergrund */
+#faith .stage.s3d{background:transparent!important;aspect-ratio:4/5!important;padding:10% 14% 12%;perspective:1400px;overflow:visible;container-type:size}
+.bk{--t:22px;position:relative;flex:none;width:auto;height:min(100cqh,calc(100cqw / var(--ar)));aspect-ratio:var(--ar);transform-style:preserve-3d;transform:rotateY(-28deg) rotateX(2deg);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.book:hover .bk{transform:rotateY(-14deg) rotateX(1deg) translateY(-6px)}
+.bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:1px 3px 3px 1px;transform:translateZ(calc(var(--t)/2));backface-visibility:hidden}
+.bk .sh{position:absolute;inset:0;transform:translateZ(calc(var(--t)/2 + .5px));border-radius:1px 3px 3px 1px;pointer-events:none;background:linear-gradient(90deg,rgb(0 0 0/.22) 0,rgb(255 255 255/.18) 1.4%,rgb(0 0 0/.05) 3%,transparent 8%,transparent 70%,rgb(255 255 255/.10) 100%)}
+.bk .pg{position:absolute;top:3px;bottom:3px;left:calc(100% - 3px);width:calc(var(--t) - 2px);transform-origin:left center;transform:translateZ(calc(var(--t)/2 - 1px)) rotateY(90deg);background:repeating-linear-gradient(90deg,#fbf8f1 0 2px,#e9e2d4 2px 3px);box-shadow:inset 0 0 6px rgb(0 0 0/.12)}
+.bk .bc{position:absolute;inset:0;transform:translateZ(calc(var(--t)/-2));background:var(--bc);border-radius:1px 3px 3px 1px;box-shadow:18px 22px 40px -8px rgb(0 0 0/.45),6px 6px 14px -4px rgb(0 0 0/.25)}
+@media(prefers-reduced-motion:reduce){.bk{transition:none}}
+@media(max-width:600px){#faith .stage.s3d{aspect-ratio:1/1!important;padding:7% 18% 9%}}
+.link.soonl{cursor:default;color:var(--gold)}.link.soonl::after{content:""}.link.soonl:hover{gap:12px}
+.ad{position:relative;overflow:hidden}
+.ad::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(14 13 11/.9) 0%,rgb(14 13 11/.6) 40%,transparent 72%)}
+.adtxt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(20px,3vw,36px);color:var(--ivory)}
+.adtxt .eyebrow{margin-bottom:12px}
+.adtxt h3{font-size:clamp(30px,3vw,42px);font-weight:300}
+.adtxt h3 em{color:var(--goldl)}
+.adtxt .when{margin:12px 0 0;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--ivory)}
+.feat .btns{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;margin-top:36px}
+/* Sammlung */
+.head{margin-bottom:clamp(48px,6vw,88px)}
+.head h2{font-size:clamp(40px,5vw,64px);font-weight:300}
+.head p{color:var(--soft);max-width:34em;margin:18px auto 0}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(48px,5vw,72px) clamp(28px,3.5vw,52px)}
+.book{display:flex;flex-direction:column}
+.stage{aspect-ratio:4/5;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:13% 16%;margin-bottom:26px;transition:background .4s}
+.cov{position:relative;max-height:100%;box-shadow:2px 3px 4px rgb(0 0 0/.12),14px 26px 40px -16px rgb(0 0 0/.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.cov img{max-height:100%;width:auto;object-fit:contain}
+.cov::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.18) 0,rgb(255 255 255/.18) 1.6%,rgb(0 0 0/.06) 3.5%,transparent 7%);pointer-events:none}
+.cov.flat::after{display:none}
+.book:hover .cov{transform:translateY(-8px)}
+.book .meta{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.book h3{font-size:27px;font-weight:400}
+.book .sub{font-size:15px;color:var(--soft);margin:10px 0 22px;flex:1}
+.book .link{align-self:flex-start}
+/* schwarzes Regal */
+.dark{background:var(--black);color:var(--ivory);--soft:#a99f8d;--paper:#17150f}
+.dark .head p{color:#a99f8d}
+/* Kinder */
+.kids{background:#fbf4e6}
+.kids .shelf{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:900px;margin:0 auto}
+.kids .stage{background:#f3e7cf;aspect-ratio:5/4;padding:9% 14%}
+.kids .cov{border-radius:6px;overflow:hidden}
+/* Über mich */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,110px);align-items:center}
+.about .me{aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;width:100%}
+.about h2{font-size:clamp(40px,5vw,64px);font-weight:300;margin-bottom:26px}
+.about p{color:var(--soft);max-width:34em}
+.about .sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:34px;color:var(--ink);margin-top:28px}
+.note{font-size:13px;color:var(--soft);font-style:italic;opacity:.8}
+.vision{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(21px,2vw,25px);line-height:1.4;color:var(--goldl)!important;max-width:30em}
+.reels-band{padding-bottom:clamp(24px,3vw,40px)}
+.reels-band+.dark{padding-top:clamp(56px,7vw,100px);border-top:1px solid rgb(184 146 90/.2)}
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.reel{position:relative;margin:0}
+.reel .vb{position:relative;aspect-ratio:9/15;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgb(184 146 90/.25)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel figcaption{padding-top:16px}
+.reel .meta{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.reel h3{font-size:22px;font-weight:400}
+.snd{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgb(217 189 140/.7);background:rgb(14 13 11/.55);color:var(--goldl);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.snd:focus-visible{outline:2px solid var(--goldl);outline-offset:2px}
+.snd svg{width:20px;height:20px}
+.reel video{cursor:pointer}
+.pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:72px;height:72px;border-radius:50%;border:1px solid rgb(217 189 140/.8);background:rgb(14 13 11/.55);color:var(--goldl);display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);transition:opacity .3s}
+.pl svg{width:28px;height:28px;margin-left:4px}
+.reel.playing .pl{opacity:0;pointer-events:none}
+@media(max-width:900px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px;margin-inline:calc(-1*max(6vw,20px));padding-inline:max(6vw,20px);scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.reel{flex:0 0 min(66vw,300px);scroll-snap-align:center}}
+.word{padding-block:clamp(72px,9vw,130px)}
+.wcard{max-width:860px;margin:0 auto;text-align:center}
+.wcard .eyebrow{justify-content:center}.wcard .eyebrow::after{content:"";width:40px;height:1px;background:currentColor}
+.wdate{color:#a99f8d;font-size:14px;letter-spacing:.12em;margin:0 0 34px}
+.wcard blockquote{margin:0;padding:clamp(28px,4vw,48px) 0;border-top:1px solid rgb(184 146 90/.45);border-bottom:1px solid rgb(184 146 90/.45)}
+.wcard blockquote p{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(30px,4.2vw,52px);line-height:1.18;margin:0;text-wrap:balance;color:var(--ivory)}
+.wcard cite{display:block;margin-top:22px;font-style:normal;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.wbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.wb{min-height:46px;padding:0 24px;border:1px solid rgb(217 189 140/.5);background:transparent;color:var(--ivory);font:400 12px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;transition:background .3s,color .3s}
+.wb:hover,.wb:focus-visible{background:var(--gold);color:var(--black);border-color:var(--gold)}
+.wnote{margin:26px 0 0;font-size:13px;color:#8d8473}
+/* Fußzeile */
+footer{background:var(--black);color:#a99f8d;padding:72px max(6vw,20px) 40px;font-size:14px}
+footer .top{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:center;padding-bottom:40px;border-bottom:1px solid rgb(184 146 90/.25);margin-bottom:28px}
+footer .top img{width:110px;height:110px;border-radius:50%;object-fit:cover}
+footer h2{color:var(--ivory);font-size:clamp(30px,3.4vw,42px);font-weight:300}
+footer .bottom{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--ivory)}
+footer details p{max-width:44em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero .ph{order:-1;height:min(78svh,620px)}
+ .hero .ph::after{background:linear-gradient(0deg,var(--black) 0%,transparent 18%),linear-gradient(180deg,rgb(14 13 11/.45) 0%,transparent 16%)}
+ .hero .txt{padding:8px max(6vw,20px) 72px;margin:0}
+ .seal{display:none}
+ .feat,.about{grid-template-columns:1fr}
+ .feat figure::before{inset:-12px 12px 12px -12px}
+ .about .me{max-width:460px}
+}
+@media(max-width:600px){
+ .bar{padding:10px 20px}.logo span{font-size:19px}.logo img{width:38px;height:38px}
+ nav{width:100%;justify-content:center;gap:0 18px}nav a{font-size:11px;letter-spacing:.14em;padding:9px 0}
+ .shelf{grid-template-columns:minmax(0,1fr)}
+ .stage{aspect-ratio:1/1;padding:10% 22%}
+}
+</style>
+</head>
+<body>
+<header id="hd">
+ <div class="bar">
+  <a class="logo" href="#start"><img src="img/emblem.jpg" alt="Siegel Nikos Kezantzanidis"><span>Nikos Kezantzanidis</span></a>
+  <nav><a href="#werk">Autobiografie</a><a href="#buecher">Bücher</a><a href="#journals">Journals</a><a href="#kinder">Kinder</a><a href="#start">Autor</a><a href="#ueber">Über mich</a><a href="gebet.html">Gebetsanliegen</a></nav>
+ </div>
+</header>
+
+<main id="start">
+<section class="hero">
+ <div class="txt">
+  <p class="eyebrow motto">„Be still, and know that I am God.“ <span>Psalm 46:10</span></p>
+  <h1>Nikos<em>Kezantzanidis</em></h1>
+  <p>Bücher für den Weg mit Gott: Gebet, Stille, Dankbarkeit und Vertrauen, gebunden in Werke, die man gern in der Hand hält.</p>
+  <div class="btns">
+   <a class="btn" href="#werk">Meine Autobiografie</a>
+   <a class="link" href="#buecher">Alle Bücher</a>
+  </div>
+ </div>
+ <div class="ph">
+  <img src="img/nikos.jpg" alt="Porträt von Nikos Kezantzanidis">
+  <img class="seal" src="img/emblem.jpg" alt="">
+ </div>
+</section>
+
+<section class="band" id="werk"><div class="wrap feat">
+ <figure><span class="badge">Bald<br>erhältlich</span><img src="img/todesschatten-hero2.jpg" alt="Das Buch „Und wenn ich auch wanderte durchs Tal der Todesschatten“"></figure>
+ <div>
+  <p class="eyebrow">Meine Autobiografie</p>
+  <h2>Und wenn ich auch wanderte durchs Tal der Todesschatten …</h2>
+  <p class="quote">… so fürchte ich kein Unglück.</p>
+  <p>Die Geschichte meines Lebens – ehrlich, persönlich und voller Momente, in denen Gott mich durch dunkle Täler getragen hat. Ein Buch über Vertrauen, Hoffnung und den Weg zurück ins Licht.</p>
+  <div class="btns">
+   <span class="btn soon">In Kürze erhältlich</span>
+   <a class="link" href="#buecher">Weitere Bücher</a>
+  </div>
+ </div>
+</div>
+<div class="wrap gal"><div class="ad"><img src="img/todesschatten-hero.jpg" alt="Das Buch auf einem hellen Sofa"><div class="adtxt"><p class="eyebrow">Die Autobiografie</p><h3>Mein Leben.<br><em>Meine Geschichte.</em></h3><p class="when">In Kürze erhältlich</p></div></div><img src="img/todesschatten-raum.jpg" alt="Das Buch in einem hellen Raum"></div></section>
+
+<section class="band dark word" id="wort"><div class="wrap">
+ <div class="wcard">
+  <p class="eyebrow">Wort des Tages</p>
+  <p class="wdate" id="wdate"></p>
+  <blockquote><p id="wtext"></p><cite id="wref"></cite></blockquote>
+  <div class="wbtns">
+   <button class="wb" type="button" id="wcopy">Vers kopieren</button>
+   <a class="wb" id="wshare" href="#" target="_blank" rel="noopener">Per WhatsApp teilen</a>
+   <button class="wb" type="button" id="wnext">Anderer Vers</button>
+  </div>
+  <p class="wnote" id="wnote">Jeden Tag um Mitternacht ein neues Wort aus der Bibel · Lutherbibel 1912</p>
+ </div>
+</div></section>
+
+<section class="band" id="buecher" style="background:var(--paper)"><div class="wrap">
+ <div class="head center"><p class="eyebrow">Die Sammlung</p><h2>Glaube &amp; Gebet</h2><p>Begleiter für die tägliche Zeit mit Gott, zum Lesen, Schreiben und Beten.</p></div>
+ <div class="shelf" id="faith"></div>
+</div></section>
+
+<section class="band dark reels-band" id="einblicke"><div class="wrap">
+ <div class="head center"><p class="eyebrow">Einblicke</p><h2>Die Bücher in Bewegung</h2><p>Gold, Leder und Leinen – so sehen die Ausgaben in der Hand aus.</p></div>
+ <div class="reels" id="reels"></div>
+</div></section>
+
+<section class="band dark" id="journals"><div class="wrap">
+ <div class="head center"><p class="eyebrow">Legacy Edition</p><h2>Journale für große Gedanken</h2><p>Premium-Journale, inspiriert von Alexander dem Großen und seinem Vermächtnis aus Mut, Weisheit und Größe.</p><p class="vision">Darin enthalten: die biblischen Visionen aus dem Buch Daniel, die das Reich Alexanders schon Jahrhunderte vor seiner Zeit beschreiben.</p></div>
+ <div class="shelf" id="legacy"></div>
+</div></section>
+
+<section class="band kids" id="kinder"><div class="wrap">
+ <div class="head center"><p class="eyebrow">Für Kinder</p><h2>Mit Eleana &amp; Eleonora die Bibel entdecken</h2><p>Farbenfrohe Geschichten und Malbücher für die Kleinsten.</p></div>
+ <div class="shelf" id="kids"></div>
+</div></section>
+
+<section class="band" id="ueber"><div class="wrap about">
+ <img class="me" src="img/nikos.jpg" alt="Nikos Kezantzanidis">
+ <div>
+  <p class="eyebrow">Über den Autor</p>
+  <h2>Worte, die tragen</h2>
+  <p>Ich bin Nikos Kezantzanidis, Jahrgang 1988. Ich schreibe Bücher, die Menschen in ihrem Alltag näher zu Gott führen sollen: Gebetstagebücher, Andachten und Journale, in denen Platz ist für eigene Gedanken, Dank und erhörte Gebete. Manche davon entstehen gemeinsam mit Stella.</p>
+  <p>Mit meinen Kinderbüchern möchte ich schon die Kleinsten für die Geschichten der Bibel begeistern, mit Farbe, Freude und viel Liebe zum Detail.</p>
+  <p class="sig">Nikos Kezantzanidis</p>
+  <p class="note">Beispieltext – ersetze ihn gern durch deine eigenen Worte.</p>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="top">
+  <h2>Alle Bücher erhältlich bei Amazon</h2>
+  <a class="link" style="color:var(--ivory)" href="https://www.amazon.de/s?k=Nikos+Kezantzanidis&i=stripbooks" target="_blank" rel="noopener">Zum Amazon-Shop</a>
+  <img src="img/emblem.jpg" alt="">
+ </div>
+ <div class="bottom">
+  <span>© <span id="yr"></span> Nikos Kezantzanidis</span>
+  <details><summary>Impressum &amp; Datenschutz</summary><p>Angaben gemäß § 5 DDG: Name, ladungsfähige Anschrift und E-Mail-Adresse werden hier eingetragen, bevor die Seite online geht. Dasselbe gilt für die Datenschutzerklärung.</p></details>
+ </div>
+</div></footer>
+
+<script>
+{
+const az='https://www.amazon.de/s?i=stripbooks&k=';
+const S=t=>az+encodeURIComponent(t+' Kezantzanidis');
+const faith=[
+ {t:'Daily Prayer Journal',s:'Mein täglicher Weg mit Gott – Gebete, Gedanken, Dankbarkeit und erhörte Gebete',m:'Mit Stella Kezantzanidis',i:'prayer-journal.jpg',ar:.756,bc:'#161616',u:'https://amzn.eu/d/03Y9IZZC'},
+ {t:'Fasting & Prayer',s:'21 Tage des Fastens, der Buße und des Gebets – ein biblisch ausgerichtetes Tagebuch für die persönliche Zeit mit Gott',m:'Gebundene Ausgabe',i:'fasting.jpg',ar:.715,bc:'#d1cbbf',u:'https://amzn.eu/d/0h6VUxix'},
+ {t:'My Testimonies of God’s Faithfulness',s:'Meine Zeugnisse über Gottes Wirken, Wunder und Treue',m:'Gebundene Ausgabe',i:'testimonies.jpg',ar:.662,bc:'#535c47',u:'https://amzn.eu/d/0216AvZh'},
+ {t:'Walk with God',s:'365 Tage mit Gott',m:'Andachtsbuch · Bald erhältlich',i:'walk-with-god.jpg',ar:.667,bc:'#ede3da',soon:1,nb:1},
+ {t:'The Psalms',s:'Die Psalmen, übersetzt aus dem hebräischen Urtext. Das Buch der Psalmen gehört zu meinen Lieblingsbüchern – so entstand die Idee zu dieser Ausgabe. Oft habe ich mein eigenes Leben darin wiedergefunden, und vielleicht findest auch du deines darin. Darum habe ich es so geliebt, die Psalmen zu studieren und zu lernen.',m:'Aus dem hebräischen Urtext · Bald erhältlich',i:'psalms.jpg',ar:.668,bc:'#f1ece6',soon:1}
+];
+const legacy=[
+ {t:'The Legacy of Alexander',s:'A Timeless Journal of Courage, Wisdom and Greatness',m:'Black Edition',i:'alexander-schwarz-foto.jpg',u:'https://amzn.eu/d/0cVgg9tx',p:1},
+ {t:'Legacy White of Alexander the Great',s:'A Premium Lined Journal Inspired by the Legacy of Alexander the Great',m:'White Edition',i:'alexander-weiss-foto.jpg',u:'https://amzn.eu/d/0eDKiWnf',p:1},
+ {t:'Spartan White Blood Notebook',s:'With your shield or on it',m:'Spartan Edition',i:'sparta-3d.jpg',u:az+'Kezantzanidis',p:1},
+ {t:'Spartan Legacy',s:'A Notebook for Fitness and Personal Notes',m:'Spartan Edition · Neu',i:'spartan-legacy.jpg',u:'https://amzn.eu/d/0bmlZ89f',p:1}
+];
+const kids=[
+ {t:'Kinderbibel-Malbuch',s:'Tauche ein in die wundervollen Geschichten der Bibel und entdecke die wunderschönen Farben dieser Welt',m:'Malbuch',i:'malbuch.jpg',u:'https://amzn.eu/d/013JmWpj',f:1},
+ {t:'Eleanas & Eleonoras Abenteuer',s:'Ein Kinderbuch-Abenteuer mit Eleana und Eleonora',m:'Kinderbuch · Bald erhältlich',i:'eleana-eleonora.jpg',soon:1,f:1}
+];
+const card=b=>`<article class="book"><div class="stage${b.p?' photo':''}${b.ar?' s3d':''}">${b.soon&&!b.nb?'<span class="badge sm">Bald<br>erhältlich</span>':''}${b.ar?`<div class="bk" style="--ar:${b.ar};--bc:${b.bc}"><div class="bc"></div><span class="pg"></span><img src="img/${b.i}" alt="Cover: ${b.t}"><span class="sh"></span></div>`:b.p?`<img src="img/${b.i}" alt="${b.t}">`:`<div class="cov${b.f?' flat':''}"><img src="img/${b.i}" alt="Cover: ${b.t}"></div>`}</div><p class="meta">${b.m}</p><h3>${b.t}</h3><p class="sub">${b.s}</p>${b.soon?'<span class="link soonl">Bald erhältlich</span>':`<a class="link" href="${b.u}" target="_blank" rel="noopener">Bei Amazon ansehen</a>`}</article>`;
+document.getElementById('faith').innerHTML=faith.map(card).join('');
+document.getElementById('legacy').innerHTML=legacy.map(card).join('');
+document.getElementById('kids').innerHTML=kids.map(card).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+const reels=[
+ {v:'fasting',t:'Fasting & Prayer',m:'Glaube & Gebet'},
+ {v:'alexander',t:'The Legacy of Alexander',m:'Black Edition'},
+ {v:'alexander-weiss',t:'Legacy White',m:'White Edition'},
+ {v:'sparta',t:'Spartan White Blood Notebook',m:'Spartan Edition'}
+];
+const on='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const off='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+document.getElementById('reels').innerHTML=reels.map(r=>`<figure class="reel"><div class="vb"><video src="video/${r.v}.mp4" poster="video/${r.v}.jpg" muted loop playsinline preload="metadata"></video><button class="pl" type="button" aria-label="Video abspielen"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button><button class="snd" type="button" aria-label="Ton einschalten">${off}</button></div><figcaption><p class="meta">${r.m}</p><h3>${r.t}</h3></figcaption></figure>`).join('');
+const vids=[...document.querySelectorAll('.reel video')];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!calm){v.play().catch(()=>{})}else if(!e.isIntersecting){v.pause()}}),{threshold:.35});
+vids.forEach(v=>io.observe(v));
+vids.forEach(v=>{const src=v.getAttribute('src');fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{const t=v.currentTime,was=!v.paused;v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.load();if(t)v.currentTime=t;const r=v.getBoundingClientRect();if((was||(r.top<innerHeight&&r.bottom>0))&&!calm)v.play().catch(()=>{})}).catch(()=>{})});
+vids.forEach(v=>{const fig=v.closest('.reel');v.addEventListener('play',()=>fig.classList.add('playing'));v.addEventListener('pause',()=>fig.classList.remove('playing'));const go=()=>{if(v.paused){v.play().catch(()=>{})}else{v.pause()}};v.addEventListener('click',go);fig.querySelector('.pl').addEventListener('click',go)});
+document.querySelectorAll('.snd').forEach((b,i)=>b.addEventListener('click',()=>{const v=vids[i];const un=v.muted;vids.forEach((o,j)=>{o.muted=true;const bb=document.querySelectorAll('.snd')[j];bb.innerHTML=off;bb.setAttribute('aria-label','Ton einschalten')});if(un){v.muted=false;v.play().catch(()=>{});b.innerHTML=on;b.setAttribute('aria-label','Ton ausschalten')}}));
+const V=[
+["Der HERR ist mein Hirte; mir wird nichts mangeln.","Psalm 23,1"],
+["Und ob ich schon wanderte im finstern Tal, fürchte ich kein Unglück; denn du bist bei mir, dein Stecken und Stab trösten mich.","Psalm 23,4"],
+["Der HERR ist mein Licht und mein Heil; vor wem sollte ich mich fürchten? Der HERR ist meines Lebens Kraft; vor wem sollte mir grauen?","Psalm 27,1"],
+["Gott ist unsre Zuversicht und Stärke, eine Hilfe in den großen Nöten, die uns getroffen haben.","Psalm 46,2"],
+["Befiehl dem HERRN deine Wege und hoffe auf ihn; er wird's wohl machen.","Psalm 37,5"],
+["Dein Wort ist meines Fußes Leuchte und ein Licht auf meinem Wege.","Psalm 119,105"],
+["Ich hebe meine Augen auf zu den Bergen, von welchen mir Hilfe kommt. Meine Hilfe kommt vom HERRN, der Himmel und Erde gemacht hat.","Psalm 121,1–2"],
+["Ich danke dir darüber, dass ich wunderbar gemacht bin; wunderbar sind deine Werke, und das erkennt meine Seele wohl.","Psalm 139,14"],
+["Der HERR ist nahe bei denen, die zerbrochenen Herzens sind, und hilft denen, die ein zerschlagen Gemüt haben.","Psalm 34,19"],
+["Lobe den HERRN, meine Seele, und vergiss nicht, was er dir Gutes getan hat!","Psalm 103,2"],
+["Denn er hat seinen Engeln befohlen über dir, dass sie dich behüten auf allen deinen Wegen.","Psalm 91,11"],
+["Meine Seele ist stille zu Gott, der mir hilft.","Psalm 62,2"],
+["Dies ist der Tag, den der HERR macht; lasset uns freuen und fröhlich darin sein.","Psalm 118,24"],
+["Meine Zeit steht in deinen Händen.","Psalm 31,16"],
+["Ich liege und schlafe ganz mit Frieden; denn allein du, HERR, hilfst mir, dass ich sicher wohne.","Psalm 4,9"],
+["Fürchte dich nicht, ich bin mit dir; weiche nicht, denn ich bin dein Gott; ich stärke dich, ich helfe dir auch.","Jesaja 41,10"],
+["Aber die auf den HERRN harren, kriegen neue Kraft, dass sie auffahren mit Flügeln wie Adler, dass sie laufen und nicht matt werden, dass sie wandeln und nicht müde werden.","Jesaja 40,31"],
+["Fürchte dich nicht, denn ich habe dich erlöst; ich habe dich bei deinem Namen gerufen; du bist mein!","Jesaja 43,1"],
+["Denn ich weiß wohl, was ich für Gedanken über euch habe, spricht der HERR: Gedanken des Friedens und nicht des Leides.","Jeremia 29,11"],
+["Sei getrost und freudig. Lass dir nicht grauen und entsetze dich nicht; denn der HERR, dein Gott, ist mit dir in allem, was du tun wirst.","Josua 1,9"],
+["Verlass dich auf den HERRN von ganzem Herzen, und verlass dich nicht auf deinen Verstand.","Sprüche 3,5"],
+["Des Menschen Herz schlägt seinen Weg an; aber der HERR allein gibt, dass er fortgehe.","Sprüche 16,9"],
+["Die Güte des HERRN ist's, dass wir nicht gar aus sind; seine Barmherzigkeit hat noch kein Ende, sondern sie ist alle Morgen neu, und deine Treue ist groß.","Klagelieder 3,22–23"],
+["Kommet her zu mir alle, die ihr mühselig und beladen seid; ich will euch erquicken.","Matthäus 11,28"],
+["Trachtet am ersten nach dem Reich Gottes und nach seiner Gerechtigkeit, so wird euch solches alles zufallen.","Matthäus 6,33"],
+["Bittet, so wird euch gegeben; suchet, so werdet ihr finden; klopfet an, so wird euch aufgetan.","Matthäus 7,7"],
+["Selig sind, die reines Herzens sind; denn sie werden Gott schauen.","Matthäus 5,8"],
+["Und siehe, ich bin bei euch alle Tage bis an der Welt Ende.","Matthäus 28,20"],
+["Alle Dinge sind möglich dem, der da glaubt.","Markus 9,23"],
+["Also hat Gott die Welt geliebt, dass er seinen eingeborenen Sohn gab, auf dass alle, die an ihn glauben, nicht verloren werden, sondern das ewige Leben haben.","Johannes 3,16"],
+["Ich bin das Licht der Welt; wer mir nachfolgt, der wird nicht wandeln in der Finsternis, sondern wird das Licht des Lebens haben.","Johannes 8,12"],
+["Ich bin der Weg und die Wahrheit und das Leben; niemand kommt zum Vater denn durch mich.","Johannes 14,6"],
+["Den Frieden lasse ich euch, meinen Frieden gebe ich euch. Euer Herz erschrecke nicht und fürchte sich nicht.","Johannes 14,27"],
+["Wir wissen aber, dass denen, die Gott lieben, alle Dinge zum Besten dienen.","Römer 8,28"],
+["Ist Gott für uns, wer mag wider uns sein?","Römer 8,31"],
+["Seid fröhlich in Hoffnung, geduldig in Trübsal, haltet an am Gebet.","Römer 12,12"],
+["Nun aber bleibt Glaube, Hoffnung, Liebe, diese drei; aber die Liebe ist die größte unter ihnen.","1. Korinther 13,13"],
+["Lass dir an meiner Gnade genügen; denn meine Kraft ist in den Schwachen mächtig.","2. Korinther 12,9"],
+["Sorget nichts! sondern in allen Dingen lasset eure Bitten im Gebet und Flehen mit Danksagung vor Gott kund werden.","Philipper 4,6"],
+["Ich vermag alles durch den, der mich mächtig macht, Christus.","Philipper 4,13"],
+["Seid allezeit fröhlich, betet ohne Unterlass, seid dankbar in allen Dingen.","1. Thessalonicher 5,16–18"],
+["Denn Gott hat uns nicht gegeben den Geist der Furcht, sondern der Kraft und der Liebe und der Zucht.","2. Timotheus 1,7"],
+["Es ist aber der Glaube eine gewisse Zuversicht des, das man hofft, und ein Nichtzweifeln an dem, das man nicht sieht.","Hebräer 11,1"],
+["Jesus Christus gestern und heute und derselbe auch in Ewigkeit.","Hebräer 13,8"],
+["Alle eure Sorge werft auf ihn; denn er sorgt für euch.","1. Petrus 5,7"],
+["Gott ist die Liebe; und wer in der Liebe bleibt, der bleibt in Gott und Gott in ihm.","1. Johannes 4,16"],
+["Und Gott wird abwischen alle Tränen von ihren Augen.","Offenbarung 21,4"]
+];
+const now=new Date();const doy=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/864e5);
+let wi=(doy+now.getFullYear()*7)%V.length;
+const wt=document.getElementById('wtext'),wr=document.getElementById('wref'),ws=document.getElementById('wshare'),wn=document.getElementById('wnote');
+const showV=i=>{const[t,r]=V[i];wt.textContent='„'+t+'“';wr.textContent=r;ws.href='https://wa.me/?text='+encodeURIComponent('„'+t+'“ – '+r)};
+document.getElementById('wdate').textContent=now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+showV(wi);
+document.getElementById('wnext').addEventListener('click',()=>{let j;do{j=Math.floor(Math.random()*V.length)}while(j===wi&&V.length>1);wi=j;showV(wi)});
+document.getElementById('wcopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(wt.textContent+' – '+wr.textContent);b.textContent='Kopiert ✓'}catch(_){b.textContent='Bitte manuell markieren'}setTimeout(()=>b.textContent='Vers kopieren',2000)});
+const hd=document.getElementById('hd');
+const onS=()=>hd.classList.toggle('on',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
+}
+</script>
+<style>
+#mp-btn{position:fixed;left:20px;bottom:24px;z-index:9999;padding:12px 18px;border:none;border-radius:30px;background:#A07C37;color:#fff;font:600 15px/1 Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#mp-btn:hover{background:#8a6a2e}
+#mp-box{position:fixed;left:20px;bottom:80px;z-index:9999;width:220px;height:220px;background:#000;border:2px solid #A07C37;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none}
+#mp-box.open{display:block}
+#mp-player{width:100%;height:100%}
+</style>
+<div id="mp-box"><div id="mp-player"></div></div>
+<button id="mp-btn" type="button">♪ Musik abspielen</button>
+<script>
+(function(){var ID="q0Gl0kEGOfY",p=null,ready=false,playing=false,want=false;var btn=document.getElementById("mp-btn"),box=document.getElementById("mp-box");function label(){btn.textContent=playing?"❚❚ Musik pausieren":"♪ Musik abspielen";}window.onYouTubeIframeAPIReady=function(){p=new YT.Player("mp-player",{videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{onReady:function(){ready=true;if(want)p.playVideo();},onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.ENDED){p.seekTo(0);p.playVideo();}label();}}});};var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);btn.addEventListener("click",function(){if(playing){p.pauseVideo();box.classList.remove("open");}else{box.classList.add("open");want=true;if(ready)p.playVideo();}});})();
+</script>
+</body>
+</html>

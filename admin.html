@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Gebetsanliegen – Verwaltung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f7f3ec;--paper:#fffdf9;--black:#0e0d0b;--ink:#1a1814;--soft:#6b6457;--gold:#b8925a;--goldl:#d9bd8c;--line:#e4dccd;--ok:#3f6b45;--bad:#9b3b2e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ivory);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+header{background:var(--black);color:var(--ivory);padding:14px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .l{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+header img{width:38px;height:38px;border-radius:50%}
+header h1{font-size:22px}
+header .r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border:1px solid var(--gold);background:var(--gold);color:var(--black);font:500 12px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn[disabled]{opacity:.5;cursor:wait}
+main{max-width:980px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px) 80px}
+.login{max-width:420px;margin:8vh auto 0;background:var(--paper);padding:36px;box-shadow:0 30px 60px -40px rgb(0 0 0/.35)}
+.login h2{font-size:34px;margin-bottom:6px}
+.login p{color:var(--soft);margin:0 0 24px}
+label{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 8px}
+input{width:100%;font:300 16px Jost,sans-serif;padding:12px 14px;border:1px solid var(--line);background:#fff;margin-bottom:18px}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgb(184 146 90/.18)}
+.err{color:var(--bad);min-height:1.2em;margin:10px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:26px}
+.tabs button{border:0;background:none;padding:12px 14px;font:400 13px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--line);color:var(--ink);font-size:12px;letter-spacing:0;text-align:center}
+.tabs .n.hot{background:var(--gold);color:var(--black)}
+.item{background:var(--paper);border:1px solid var(--line);padding:22px 24px;margin-bottom:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--soft);margin-bottom:12px}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;letter-spacing:.06em;border:1px solid var(--line)}
+.tag.pub{border-color:var(--gold);color:#7d5f30}
+.tag.conf{background:var(--black);color:var(--goldl);border-color:var(--black)}
+.tag.aiok{background:#e7f0e6;color:var(--ok);border-color:#cfe0cd}
+.tag.aiflag{background:#f6e3df;color:var(--bad);border-color:#ebc6bf;font-weight:500}
+.body{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;margin:0 0 12px}
+.reason{font-size:14px;color:var(--bad);margin:0 0 12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.empty{color:var(--soft);font-style:italic;text-align:center;padding:40px 0}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;color:var(--soft);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--black);color:var(--ivory);padding:12px 20px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<header>
+ <a class="l" href="gebet.html"><img src="img/emblem.jpg" alt=""><h1>Gebetsanliegen · Verwaltung</h1></a>
+ <div class="r" id="hdr" hidden>
+  <button class="btn ghost" type="button" id="notif">Browser-Hinweise an</button>
+  <button class="btn ghost" type="button" id="reload">Aktualisieren</button>
+  <button class="btn ghost" type="button" id="logout">Abmelden</button>
+ </div>
+</header>
+<main>
+ <form class="login" id="login">
+  <h2>Anmelden</h2>
+  <p>Nur für den Verwalter der Gebetswand.</p>
+  <label for="em">E-Mail</label><input id="em" type="email" autocomplete="username" required>
+  <label for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit" id="lb">Anmelden</button>
+  <p class="err" id="lerr" role="alert"></p>
+ </form>
+
+ <section id="app" hidden>
+  <div class="tabs" role="tablist" id="tabs">
+   <button role="tab" data-t="new" aria-selected="true">Neu<span class="n" id="n-new">0</span></button>
+   <button role="tab" data-t="conf" aria-selected="false">Vertraulich<span class="n" id="n-conf">0</span></button>
+   <button role="tab" data-t="live" aria-selected="false">Veröffentlicht<span class="n" id="n-live">0</span></button>
+   <button role="tab" data-t="arch" aria-selected="false">Archiv<span class="n" id="n-arch">0</span></button>
+  </div>
+  <div class="bar2"><span id="hint"></span><span id="stamp"></span></div>
+  <div id="list"></div>
+ </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const C = window.GEBET_CONFIG || {};
+const base = (C.supabaseUrl || '').replace(/\/+$/, '');
+const $ = id => document.getElementById(id);
+const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600); };
+const ss = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)) } catch (_) { return null } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)) } catch (_) {} } };
+let sess = ss.get('gebet-admin');
+let rows = [], tab = 'new', knownIds = null, poll;
+
+if (!base || !C.supabaseAnonKey) { $('lerr').textContent = 'config.js ist noch nicht ausgefüllt (siehe Anleitung).'; $('lb').disabled = true; }
+
+async function auth(grant, payload) {
+  const r = await fetch(base + '/auth/v1/token?grant_type=' + grant, {
+    method: 'POST', headers: { apikey: C.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error_description || d.msg || 'Anmeldung fehlgeschlagen.');
+  sess = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in - 60) * 1000 };
+  ss.set('gebet-admin', sess);
+}
+async function api(path, opt = {}) {
+  if (!sess) throw new Error('auth');
+  if (Date.now() > sess.exp) { try { await auth('refresh_token', { refresh_token: sess.rt }) } catch (_) { logout(); throw new Error('auth') } }
+  const r = await fetch(base + '/rest/v1/' + path, {
+    ...opt, headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + sess.at, 'Content-Type': 'application/json', ...(opt.headers || {}) }
+  });
+  if (r.status === 401) { logout(); throw new Error('auth'); }
+  if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(d.message || 'Fehler ' + r.status); }
+  return r.status === 204 ? null : r.json();
+}
+function logout() {
+  if (sess) fetch(base + '/auth/v1/logout', { method: 'POST', headers: { apikey: C.supabaseAnonKey, Authorization: 'Bearer ' + sess.at } }).catch(() => {});
+  sess = null; ss.set('gebet-admin', null); clearInterval(poll);
+  $('app').hidden = true; $('hdr').hidden = true; $('login').hidden = false;
+}
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault(); $('lerr').textContent = ''; $('lb').disabled = true;
+  try { await auth('password', { email: $('em').value.trim(), password: $('pw').value }); $('pw').value = ''; await start(); }
+  catch (x) { $('lerr').textContent = x.message === 'Invalid login credentials' ? 'E-Mail oder Passwort ist falsch.' : x.message; }
+  finally { $('lb').disabled = false; }
+});
+$('logout').addEventListener('click', logout);
+$('reload').addEventListener('click', () => load(true));
+
+async function start() {
+  const me = await api('admins?select=user_id');
+  if (!me.length) { logout(); $('lerr').textContent = 'Dieses Konto ist kein Administrator.'; return; }
+  $('login').hidden = true; $('app').hidden = false; $('hdr').hidden = false;
+  await load(true);
+  clearInterval(poll); poll = setInterval(() => load(false), 60000);
+}
+
+const groups = {
+  new:  r => r.visibility === 'public' && r.status === 'pending',
+  conf: r => r.visibility === 'confidential' && r.status === 'pending',
+  live: r => r.status === 'approved',
+  arch: r => r.status === 'rejected' || r.status === 'done'
+};
+const hints = {
+  new: 'Öffentliche Anliegen, die auf deine Freigabe warten. Erst nach „Freigeben“ erscheinen sie auf der Gebetswand.',
+  conf: 'Vertrauliche Anliegen – nur hier sichtbar, niemals öffentlich.',
+  live: 'Diese Anliegen sind gerade auf der Gebetswand zu sehen.',
+  arch: 'Abgelehnte und gelesene vertrauliche Anliegen.'
+};
+
+async function load(manual) {
+  try {
+    rows = await api('prayer_requests?select=*&order=created_at.desc');
+    const ids = new Set(rows.filter(r => r.status === 'pending').map(r => r.id));
+    if (knownIds && !manual) {
+      const fresh = [...ids].filter(i => !knownIds.has(i)).length;
+      if (fresh && 'Notification' in window && Notification.permission === 'granted') new Notification('Neues Gebetsanliegen', { body: fresh === 1 ? 'Ein neues Anliegen ist eingegangen.' : fresh + ' neue Anliegen sind eingegangen.' });
+    }
+    knownIds = ids;
+    $('stamp').textContent = 'Stand: ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    render();
+  } catch (x) { if (x.message !== 'auth') toast(x.message); }
+}
+
+function render() {
+  for (const k in groups) { const n = rows.filter(groups[k]).length; const el = $('n-' + k); el.textContent = n; el.classList.toggle('hot', (k === 'new' || k === 'conf') && n > 0); }
+  const pend = rows.filter(r => r.status === 'pending').length;
+  document.title = (pend ? '(' + pend + ') ' : '') + 'Gebetsanliegen – Verwaltung';
+  $('hint').textContent = hints[tab];
+  const list = $('list'); list.textContent = '';
+  const items = rows.filter(groups[tab]);
+  if (!items.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Hier ist gerade nichts.'; list.appendChild(p); return; }
+  items.forEach(r => list.appendChild(itemEl(r)));
+}
+
+function tag(cls, txt) { const s = document.createElement('span'); s.className = 'tag ' + cls; s.textContent = txt; return s; }
+function btn(cls, txt, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = txt; b.addEventListener('click', async () => { b.disabled = true; try { await fn() } finally { b.disabled = false } }); return b; }
+
+function itemEl(r) {
+  const a = document.createElement('article'); a.className = 'item';
+  const m = document.createElement('div'); m.className = 'meta';
+  const when = document.createElement('span'); when.textContent = new Date(r.created_at).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+  const who = document.createElement('span'); who.textContent = (r.name ? r.name : 'ohne Namen') + (r.visibility === 'public' ? (r.anonymous ? ' · wird anonym gezeigt' : ' · Name wird gezeigt') : '');
+  m.append(when, who, r.visibility === 'public' ? tag('pub', 'Öffentlich gewünscht') : tag('conf', 'Vertraulich'));
+  if (r.ai_verdict === 'ok') m.appendChild(tag('aiok', 'Prüfung: unauffällig'));
+  else if (r.ai_verdict === 'flag') m.appendChild(tag('aiflag', '⚠ Prüfung: bitte genau ansehen'));
+  else m.appendChild(tag('', 'nicht automatisch geprüft'));
+  if (r.status === 'approved') m.appendChild(tag('pub', '🙏 ' + r.pray_count));
+  a.appendChild(m);
+  const b = document.createElement('p'); b.className = 'body'; b.textContent = r.body; a.appendChild(b);
+  if (r.ai_reason) { const x = document.createElement('p'); x.className = 'reason'; x.textContent = 'Hinweis: ' + r.ai_reason; a.appendChild(x); }
+  const acts = document.createElement('div'); acts.className = 'acts';
+  const set = s => async () => { await api('prayer_requests?id=eq.' + r.id, { method: 'PATCH', body: JSON.stringify({ status: s }), headers: { Prefer: 'return=minimal' } }); r.status = s; toast({ approved: 'Freigegeben – jetzt auf der Gebetswand.', rejected: 'Abgelehnt.', done: 'Als gelesen markiert.', pending: 'Zurückgesetzt.' }[s]); render(); };
+  const del = async () => { if (!confirm('Dieses Anliegen endgültig löschen?')) return; await api('prayer_requests?id=eq.' + r.id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); rows = rows.filter(x => x.id !== r.id); toast('Gelöscht.'); render(); };
+  if (r.visibility === 'public' && r.status === 'pending') {
+    if (r.publish_consent) acts.appendChild(btn('ok', 'Freigeben', set('approved')));
+    acts.appendChild(btn('bad', 'Ablehnen', set('rejected')));
+  }
+  if (r.visibility === 'confidential' && r.status === 'pending') acts.appendChild(btn('ghost', 'Gelesen / gebetet', set('done')));
+  if (r.status === 'approved') acts.appendChild(btn('ghost', 'Von der Wand nehmen', set('rejected')));
+  acts.appendChild(btn('bad', 'Löschen', del));
+  a.appendChild(acts);
+  return a;
+}
+
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-t]'); if (!b) return;
+  tab = b.dataset.t; document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-selected', x === b)); render();
+});
+
+const nb = $('notif');
+if (!('Notification' in window)) nb.hidden = true;
+else if (Notification.permission === 'granted') nb.hidden = true;
+nb.addEventListener('click', async () => { const p = await Notification.requestPermission(); if (p === 'granted') { nb.hidden = true; toast('Du bekommst einen Hinweis, solange diese Seite offen ist.'); } });
+
+if (sess) start().catch(() => logout());
+}
+</script>
+<style>
+#mp-btn{position:fixed;left:20px;bottom:24px;z-index:9999;padding:12px 18px;border:none;border-radius:30px;background:#A07C37;color:#fff;font:600 15px/1 Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+#mp-btn:hover{background:#8a6a2e}
+#mp-box{position:fixed;left:20px;bottom:80px;z-index:9999;width:220px;height:220px;background:#000;border:2px solid #A07C37;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none}
+#mp-box.open{display:block}
+#mp-player{width:100%;height:100%}
+</style>
+<div id="mp-box"><div id="mp-player"></div></div>
+<button id="mp-btn" type="button">♪ Musik abspielen</button>
+<script>
+(function(){var ID="q0Gl0kEGOfY",p=null,ready=false,playing=false,want=false;var btn=document.getElementById("mp-btn"),box=document.getElementById("mp-box");function label(){btn.textContent=playing?"❚❚ Musik pausieren":"♪ Musik abspielen";}window.onYouTubeIframeAPIReady=function(){p=new YT.Player("mp-player",{videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{onReady:function(){ready=true;if(want)p.playVideo();},onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.ENDED){p.seekTo(0);p.playVideo();}label();}}});};var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);btn.addEventListener("click",function(){if(playing){p.pauseVideo();box.classList.remove("open");}else{box.classList.add("open");want=true;if(ready)p.playVideo();}});})();
+</script>
+</body>
+</html>
