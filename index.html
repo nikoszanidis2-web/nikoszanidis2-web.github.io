@@ -111,7 +111,7 @@ nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--gold)}
 .kids .shelf{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));max-width:900px;margin:0 auto}
 .kids .stage{background:#f3e7cf;aspect-ratio:5/4;padding:9% 14%}
 .kids .cov{border-radius:6px;overflow:hidden}
-.kids .stage.vid{padding:0;overflow:hidden}.stage.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.kids .stage.vid{padding:0;overflow:hidden}.stage.vid video{display:block;width:100%;height:100%;object-fit:cover}.stage.vid .badge.sm{top:10px;bottom:auto;right:10px;width:70px;height:70px;font-size:14px}
 /* Über mich */
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,110px);align-items:center}
 .about .me{aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;width:100%}
@@ -293,7 +293,7 @@ const legacy=[
 ];
 const kids=[
  {t:'Kinderbibel-Malbuch',s:'Tauche ein in die wundervollen Geschichten der Bibel und entdecke die wunderschönen Farben dieser Welt',m:'Malbuch',i:'malbuch.jpg',v:'malbuch',u:'https://amzn.eu/d/013JmWpj',f:1},
- {t:'Eleanas & Eleonoras Abenteuer',s:'Ein Kinderbuch-Abenteuer mit Eleana und Eleonora',m:'Kinderbuch · Bald erhältlich',i:'eleana-eleonora.jpg',soon:1,f:1}
+ {t:'Eleanas & Eleonoras Abenteuer',s:'Ein Kinderbuch-Abenteuer mit Eleana und Eleonora',m:'Kinderbuch · Bald erhältlich',i:'eleana-eleonora.jpg',v:'abenteuer',soon:1,f:1}
 ];
 const card=b=>`<article class="book"><div class="stage${b.v?' vid':''}${b.p?' photo':''}${b.ar?' s3d':''}">${b.soon&&!b.nb?'<span class="badge sm">Bald<br>erhältlich</span>':''}${b.v?`<video src="video/${b.v}.mp4" poster="video/${b.v}.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video: ${b.t}"></video>`:b.ar?`<div class="bk" style="--ar:${b.ar};--bc:${b.bc}"><div class="bc"></div><span class="pg"></span><img src="img/${b.i}" alt="Cover: ${b.t}"><span class="sh"></span></div>`:b.p?`<img src="img/${b.i}" alt="${b.t}">`:`<div class="cov${b.f?' flat':''}"><img src="img/${b.i}" alt="Cover: ${b.t}"></div>`}</div><p class="meta">${b.m}</p><h3>${b.t}</h3><p class="sub">${b.s}</p>${b.soon?'<span class="link soonl">Bald erhältlich</span>':`<a class="link" href="${b.u}" target="_blank" rel="noopener">Bei Amazon ansehen</a>`}</article>`;
 document.getElementById('faith').innerHTML=faith.map(card).join('');
