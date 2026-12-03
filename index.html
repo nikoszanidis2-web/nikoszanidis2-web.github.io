@@ -382,12 +382,42 @@ const onS=()=>hd.classList.toggle('on',scrollY>40);onS();addEventListener('scrol
 #mp-btn:hover{background:#8a6a2e}
 #mp-box{position:fixed;left:20px;bottom:80px;z-index:9999;width:220px;height:220px;background:#000;border:2px solid #A07C37;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none}
 #mp-box.open{display:block}
+#kid-box{position:fixed;right:16px;bottom:24px;z-index:9999;width:200px;height:113px;background:#000;border:2px solid #A07C37;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none}
+#kid-box.open{display:block}
+#kid-player{width:100%;height:100%}
+.ksnd{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;align-items:center;gap:6px;padding:8px 12px 8px 10px;border:none;border-radius:22px;background:rgb(20 18 16/.82);color:#e9cf9a;font:600 13px/1 Georgia,serif;cursor:pointer;box-shadow:0 4px 12px rgb(0 0 0/.25)}
+.ksnd svg{width:18px;height:18px}
 #mp-player{width:100%;height:100%}
 </style>
+<div id="kid-box"><div id="kid-player"></div></div>
 <div id="mp-box"><div id="mp-player"></div></div>
 <button id="mp-btn" type="button">♪ Musik abspielen</button>
 <script>
 (function(){var ID="q0Gl0kEGOfY",p=null,ready=false,playing=false,want=false;var btn=document.getElementById("mp-btn"),box=document.getElementById("mp-box");function label(){btn.textContent=playing?"❚❚ Musik pausieren":"♪ Musik abspielen";}window.onYouTubeIframeAPIReady=function(){p=new YT.Player("mp-player",{videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{onReady:function(){ready=true;if(want)p.playVideo();},onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.ENDED){p.seekTo(0);p.playVideo();}label();}}});};var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);btn.addEventListener("click",function(){if(playing){p.pauseVideo();box.classList.remove("open");}else{box.classList.add("open");want=true;if(ready)p.playVideo();}});})();
+</script>
+<script>
+(function(){var ID="tgDzT5wc1-g",kp=null,ready=false,playing=false,want=false,cur=null;
+var box=document.getElementById("kid-box");
+var ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+var OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+var btns=[];
+document.querySelectorAll("#kids .stage.vid").forEach(function(st){var b=document.createElement("button");b.type="button";b.className="ksnd";st.appendChild(b);btns.push(b);
+ b.addEventListener("click",function(e){e.stopPropagation();var v=st.querySelector("video");
+  if(playing&&cur===b){kp.pauseVideo();return;}
+  var mb=document.getElementById("mp-btn");if(mb&&mb.textContent.indexOf("pausieren")>-1)mb.click();
+  cur=b;want=true;box.classList.add("open");
+  if(v){try{v.currentTime=0;v.play();}catch(_){}}
+  if(ready){kp.seekTo(0,true);kp.playVideo();}
+ });});
+function label(){btns.forEach(function(b){var on=playing&&b===cur;b.innerHTML=(on?ON:OFF)+"<span>"+(on?"Lied aus":"Lied „Gottes Kind“")+"</span>";b.setAttribute("aria-label",on?"Lied ausschalten":"Lied abspielen");});}
+label();
+function init(){if(!(window.YT&&YT.Player)){return setTimeout(init,300);}
+ kp=new YT.Player("kid-player",{videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{
+  onReady:function(){ready=true;if(want){kp.seekTo(0,true);kp.playVideo();}},
+  onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.PAUSED){box.classList.remove("open");want=false;}label();}}});}
+init();
+var mb=document.getElementById("mp-btn");if(mb)mb.addEventListener("click",function(){if(playing&&kp)kp.pauseVideo();});
+})();
 </script>
 </body>
 </html>
