@@ -769,5 +769,29 @@ document.getElementById('dagain').addEventListener('click',function(){V.currentT
 V.addEventListener('ended',function(){setTimeout(close,600);});
 })();
 </script>
+<div id="song-box" class="songbox"><div id="song-player"></div></div>
+<style>.songbox{position:fixed;right:16px;bottom:24px;z-index:9999;width:200px;height:113px;background:#000;border:2px solid #A07C37;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none}.songbox.open{display:block}#song-player{width:100%;height:100%}.stage .ksnd.song{left:auto;right:10px;bottom:10px}</style>
+<script>
+(function(){
+var SONGS={'Spartan White Blood Notebook':'N5wBTBCRsmQ'};
+var box=document.getElementById('song-box'),sp=null,ready=false,playing=false,want=null,cur=null,btns=[];
+var ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+var OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function label(){btns.forEach(function(b){var on=playing&&b===cur;b.innerHTML=(on?ON:OFF)+'<span>'+(on?'Song aus':'Song abspielen')+'</span>';b.setAttribute('aria-label',on?'Song ausschalten':'Song abspielen');});}
+function stopOthers(){var mb=document.getElementById('mp-btn');if(mb&&mb.textContent.indexOf('pausieren')>-1)mb.click();document.querySelectorAll('#kids .ksnd').forEach(function(k){if(k.textContent.indexOf('aus')>-1)k.click();});}
+function start(b){cur=b;want=b.dataset.yt;box.classList.add('open');if(ready){sp.loadVideoById(want);}}
+document.querySelectorAll('.book').forEach(function(a){var h=a.querySelector('h3'),st=a.querySelector('.stage');if(!h||!st)return;var id=SONGS[h.textContent.trim()];if(!id)return;
+ var b=document.createElement('button');b.type='button';b.className='ksnd song';b.dataset.yt=id;st.style.position='relative';st.appendChild(b);btns.push(b);
+ b.addEventListener('click',function(e){e.stopPropagation();if(playing&&cur===b){sp.pauseVideo();return;}stopOthers();start(b);});});
+if(!btns.length)return;label();
+function init(){if(!(window.YT&&YT.Player))return setTimeout(init,300);
+ sp=new YT.Player('song-player',{videoId:btns[0].dataset.yt,playerVars:{controls:1,rel:0,playsinline:1},events:{
+  onReady:function(){ready=true;if(want)sp.loadVideoById(want);},
+  onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED){box.classList.remove('open');want=null;}label();}}});}
+init();
+var mb=document.getElementById('mp-btn');if(mb)mb.addEventListener('click',function(){if(playing&&sp)sp.pauseVideo();});
+document.addEventListener('click',function(e){if(playing&&sp&&e.target.closest('#kids .ksnd'))sp.pauseVideo();},true);
+})();
+</script>
 </body>
 </html>
