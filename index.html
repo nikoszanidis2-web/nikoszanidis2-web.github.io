@@ -620,21 +620,22 @@ const onS=()=>hd.classList.toggle('on',scrollY>40);onS();addEventListener('scrol
 var box=document.getElementById("kid-box");
 var ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 var OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
-var btns=[];
-document.querySelectorAll("#kids .stage.vid").forEach(function(st){var b=document.createElement("button");b.type="button";b.className="ksnd";st.appendChild(b);btns.push(b);
+var btns=[],SONGS={"Eleanas & Eleonoras Abenteuer":{id:"yl5YiPQQznI",n:"Wundervoll gemacht"}},loaded=ID;
+document.querySelectorAll("#kids .stage.vid").forEach(function(st){var b=document.createElement("button");b.type="button";b.className="ksnd";var bk=st.closest(".book"),h=bk&&bk.querySelector("h3");b._s=(h&&SONGS[h.textContent.trim()])||{id:ID,n:"Gottes Kind"};st.appendChild(b);btns.push(b);
  b.addEventListener("click",function(e){e.stopPropagation();var v=st.querySelector("video");
   if(playing&&cur===b){kp.pauseVideo();return;}
   var mb=document.getElementById("mp-btn");if(mb&&mb.textContent.indexOf("pausieren")>-1)mb.click();
   cur=b;want=true;box.classList.add("open");
   if(v){try{v.currentTime=0;v.play();}catch(_){}}
-  if(ready){kp.seekTo(0,true);kp.playVideo();}
+  if(ready)start();
  });});
-function label(){btns.forEach(function(b){var on=playing&&b===cur;b.innerHTML=(on?ON:OFF)+"<span>"+(on?"Lied aus":"Lied „Gottes Kind“")+"</span>";b.setAttribute("aria-label",on?"Lied ausschalten":"Lied abspielen");});}
+function start(){var id=cur?cur._s.id:ID;if(id!==loaded){loaded=id;kp.loadVideoById(id);}else{kp.seekTo(0,true);kp.playVideo();}}
+function label(){btns.forEach(function(b){var on=playing&&b===cur;b.innerHTML=(on?ON:OFF)+"<span>"+(on?"Lied aus":"Lied „"+b._s.n+"“")+"</span>";b.setAttribute("aria-label",on?"Lied ausschalten":"Lied abspielen");});}
 label();
 function init(){if(!(window.YT&&YT.Player)){return setTimeout(init,300);}
  kp=new YT.Player("kid-player",{videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{
-  onReady:function(){ready=true;if(want){kp.seekTo(0,true);kp.playVideo();}},
-  onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.PAUSED){box.classList.remove("open");want=false;}label();}}});}
+  onReady:function(){ready=true;if(want)start();},
+  onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.ENDED){kp.seekTo(0,true);kp.playVideo();}if(e.data===YT.PlayerState.PAUSED){box.classList.remove("open");want=false;}label();}}});}
 init();
 var mb=document.getElementById("mp-btn");if(mb)mb.addEventListener("click",function(){if(playing&&kp)kp.pauseVideo();});
 })();
