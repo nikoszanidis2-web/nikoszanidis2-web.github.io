@@ -297,6 +297,20 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
 @keyframes rvLeaf{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
 @keyframes rvSp{0%,4%{opacity:0;transform:translate(0,0) scale(.4)}8%{opacity:1}26%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.raven-fly{display:none}}
+
+/* Kontakt */
+.contact{background:var(--black);color:var(--ivory);text-align:center}
+.contact .head h2{color:var(--ivory)}
+.contact .mail{display:inline-flex;align-items:center;gap:14px;margin-top:8px;font-family:"Cormorant Garamond",serif;font-size:clamp(22px,3.4vw,36px);color:var(--goldl);text-decoration:none;border-bottom:1px solid rgb(184 146 90/.5);padding-bottom:6px;word-break:break-all;transition:color .3s,border-color .3s}
+.contact .mail:hover,.contact .mail:focus-visible{color:#fff4d8;border-color:var(--goldl)}
+.contact .mail svg{width:26px;height:26px;flex:none}
+.contact .cbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}
+.contact .soc2{display:flex;justify-content:center;gap:22px;margin-top:44px}
+.contact .soc2 a{display:flex;align-items:center;gap:10px;color:#c9c0b0;text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;min-height:44px}
+.contact .soc2 a:hover{color:var(--goldl)}
+.contact .soc2 svg{width:20px;height:20px}
+.contact .why{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:34px auto 0;max-width:640px;padding:0;list-style:none}
+.contact .why li{border:1px solid rgb(184 146 90/.35);padding:8px 16px;font-size:13px;color:#c9c0b0;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -305,7 +319,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
 <header id="hd">
  <div class="bar">
   <a class="logo" href="#start"><img src="img/emblem.jpg" alt="Siegel Nikos Kezantzanidis"><span>Nikos Kezantzanidis</span></a>
-  <nav><a href="#werk">Autobiografie</a><a href="#buecher">Bücher</a><a href="#journals">Journals</a><a href="#kinder">Kinder</a><a href="#start">Autor</a><a href="#ueber">Über mich</a><a href="gebet.html">Gebetsanliegen</a></nav>
+  <nav><a href="#werk">Autobiografie</a><a href="#buecher">Bücher</a><a href="#journals">Journals</a><a href="#kinder">Kinder</a><a href="#ueber">Über mich</a><a href="gebet.html">Gebetsanliegen</a><a href="#kontakt">Kontakt</a><a href="impressum.html">Impressum</a></nav>
   <div class="soc"><a href="https://www.instagram.com/niko_cologne777/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/share/19vFpnP7WY/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a></div>
  </div>
 </header>
@@ -401,6 +415,14 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
   <p class="note">„Meine Geschichte ist nicht das Zeugnis meiner eigenen Stärke, sondern das Zeugnis seiner Gnade.“</p>
  </div>
 </div></section>
+
+<section class="band contact" id="kontakt"><div class="wrap">
+ <div class="head center"><p class="eyebrow">Kontakt</p><h2>Schreib mir</h2><p>Ob Frage zu einem Buch, Anfrage für eine Lesung, ein Gebetsanliegen oder einfach ein paar Worte – ich freue mich über deine Nachricht.</p></div>
+ <a class="mail" href="mailto:nikoszanidis2@gmail.com?subject=Nachricht%20%C3%BCber%20die%20Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>nikoszanidis2@gmail.com</a>
+ <ul class="why"><li>Fragen zu den Büchern</li><li>Lesungen &amp; Gemeinden</li><li>Presse &amp; Kooperationen</li></ul>
+ <div class="cbtns"><a class="btn" href="mailto:nikoszanidis2@gmail.com?subject=Nachricht%20%C3%BCber%20die%20Website">E-Mail schreiben</a></div>
+ <div class="soc2"><a href="https://www.instagram.com/niko_cologne777/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/share/19vFpnP7WY/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg>Facebook</a></div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -410,7 +432,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
  </div>
  <div class="bottom">
   <span>© <span id="yr"></span> Nikos Kezantzanidis</span>
-  <details><summary>Impressum &amp; Datenschutz</summary><p>Angaben gemäß § 5 DDG: Name, ladungsfähige Anschrift und E-Mail-Adresse werden hier eingetragen, bevor die Seite online geht. Dasselbe gilt für die Datenschutzerklärung.</p></details>
+  <span><a href="impressum.html#impressum" style="color:inherit">Impressum</a> · <a href="impressum.html#datenschutz" style="color:inherit">Datenschutz</a></span>
  </div>
 </div></footer>
 
