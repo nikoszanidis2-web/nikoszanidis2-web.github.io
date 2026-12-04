@@ -267,6 +267,36 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
 #lux-cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgb(217 189 140/.15)}
 @media(hover:hover) and (pointer:fine){#lux-cur{display:block}}
 @media(prefers-reduced-motion:reduce){#lux-intro{display:none}body::after,.lux-marquee .tr,.btn::after,.hero .ph img{animation:none!important}.lx-w>span{transform:none}}
+
+/* Rabe fliegt aus dem Malbuch */
+#kids .book{position:relative}
+.raven-fly{position:absolute;left:50%;top:38%;width:0;height:0;pointer-events:none;z-index:6;perspective:700px}
+.raven-fly .burst{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgb(255 250 220/.95),rgb(255 220 120/.5) 30%,rgb(120 200 90/.15) 55%,transparent 70%);opacity:0;transform:scale(.2)}
+.raven-fly .rv{position:absolute;left:-160px;top:-112px;width:320px;transform-style:preserve-3d;opacity:0;filter:drop-shadow(0 18px 14px rgb(0 0 0/.28))}
+.raven-fly.on .burst{animation:rvBurst 9s ease-out infinite}
+.raven-fly.on .rv{animation:rvPath 9s cubic-bezier(.45,.05,.4,1) infinite}
+.raven-fly .rv svg{display:block;width:100%;overflow:visible;animation:rvBob .7s ease-in-out infinite alternate}
+.raven-fly .wn{transform-box:view-box;transform-origin:104px 62px;animation:rvFlap .36s ease-in-out infinite alternate}
+.raven-fly .wf{transform-box:view-box;transform-origin:110px 58px;animation:rvFlap2 .36s ease-in-out infinite alternate}
+.raven-fly .lf{transform-box:view-box;transform-origin:176px 62px;animation:rvLeaf .9s ease-in-out infinite alternate}
+.raven-fly .sp{position:absolute;width:10px;height:10px;opacity:0;background:radial-gradient(circle,#fff 0,#ffe7a3 35%,transparent 70%);border-radius:50%}
+.raven-fly.on .sp{animation:rvSp 9s ease-out infinite}
+@keyframes rvBurst{0%{opacity:0;transform:scale(.2)}5%{opacity:1;transform:scale(1)}16%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+@keyframes rvPath{
+ 0%{opacity:0;transform:translate3d(0,20px,-500px) rotateY(0) scale(0.15)}
+ 6%{opacity:1;transform:translate3d(0,0,-380px) rotateY(-8deg) scale(0.2)}
+ 24%{transform:translate3d(-80px,-100px,-120px) rotateY(-28deg) rotateZ(-10deg) scale(0.35)}
+ 44%{transform:translate3d(40px,-140px,60px) rotateY(12deg) rotateZ(6deg) scale(0.475)}
+ 64%{transform:translate3d(-20px,-40px,240px) rotateY(-20deg) rotateZ(-4deg) scale(0.575)}
+ 80%{opacity:1;transform:translate3d(120px,-60px,200px) rotateY(18deg) rotateZ(-10deg) scale(0.525)}
+ 93%{opacity:0;transform:translate3d(340px,-150px,120px) rotateY(24deg) rotateZ(-16deg) scale(0.45)}
+ 100%{opacity:0;transform:translate3d(340px,-150px,120px) scale(0.45)}}
+@keyframes rvBob{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
+@keyframes rvFlap{from{transform:rotate(18deg) scaleY(1)}to{transform:rotate(-38deg) scaleY(.7)}}
+@keyframes rvFlap2{from{transform:rotate(26deg) scaleY(.9)}to{transform:rotate(-30deg) scaleY(.6)}}
+@keyframes rvLeaf{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+@keyframes rvSp{0%,4%{opacity:0;transform:translate(0,0) scale(.4)}8%{opacity:1}26%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.raven-fly{display:none}}
 </style>
 </head>
 <body>
@@ -624,6 +654,18 @@ if(C&&matchMedia('(hover:hover) and (pointer:fine)').matches){let x=0,y=0,cx=0,c
  (function f(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;C.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f)})()}
 // Magnetische Buttons
 if(!calm)document.querySelectorAll('.btn,.wb').forEach(b=>{b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+})();
+</script>
+
+<script>
+(function(){
+const st=document.querySelector('#kids .book');if(!st)return;
+const w=document.createElement('div');w.className='raven-fly';
+let sp='';for(let i=0;i<10;i++){const a=Math.random()*6.28,r=60+Math.random()*80;sp+=`<i class="sp" style="--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r-40}px;animation-delay:${(Math.random()*.4).toFixed(2)}s"></i>`}
+w.innerHTML='<div class="burst"></div>'+sp+'<div class="rv">'+'<svg viewBox="0 0 200 140" aria-hidden="true"><defs><linearGradient id="rvB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f55"/><stop offset=".55" stop-color="#1b1c26"/><stop offset="1" stop-color="#0d0d14"/></linearGradient><linearGradient id="rvW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3150"/><stop offset="1" stop-color="#101018"/></linearGradient><linearGradient id="rvL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be15d"/><stop offset=".6" stop-color="#3fae3a"/><stop offset="1" stop-color="#1f7a2c"/></linearGradient></defs><g class="wf"><path d="M110 58 C98 36 84 14 60 4 C66 16 60 22 50 22 C58 30 52 36 42 38 C56 46 72 52 92 64 Z" fill="#14151f"/></g><path d="M30 66 L6 54 L14 66 L2 72 L16 76 L8 86 L36 78 Z" fill="#15161f"/><path d="M40 74 C46 56 78 46 112 52 C134 56 150 70 146 84 C140 100 106 104 76 98 C58 94 42 88 40 74 Z" fill="url(#rvB)"/><path d="M70 82 C84 90 108 92 130 86" stroke="#4a5178" stroke-width="2" fill="none" opacity=".6"/><circle cx="146" cy="58" r="23" fill="url(#rvB)"/><path d="M136 44 C142 38 152 38 158 42" stroke="#59608a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/><g class="lf"><path d="M174 62 C178 74 190 86 206 88 C204 74 194 62 174 62 Z" fill="url(#rvL)"/><path d="M175 63 C184 72 194 80 204 86" stroke="#1d6b27" stroke-width="1.6" fill="none"/><path d="M186 72 L190 66 M194 79 L199 73 M183 70 L182 77 M192 78 L190 84" stroke="#1d6b27" stroke-width="1.2" fill="none"/><path d="M172 62 C170 58 168 56 166 55" stroke="#2c6e2a" stroke-width="2" fill="none"/></g><path d="M162 50 C176 50 190 55 196 60 C186 63 174 66 162 66 Z" fill="#454a5c"/><path d="M162 58 L194 60" stroke="#22242e" stroke-width="1.5"/><circle cx="151" cy="53" r="7.5" fill="#fff"/><circle cx="153" cy="53.5" r="4.6" fill="#111"/><circle cx="155" cy="51.5" r="1.7" fill="#fff"/><path d="M98 94 L96 108 M96 108 L90 112 M96 108 L100 113 M112 95 L112 108 M112 108 L106 112 M112 108 L117 112" stroke="#3a3c46" stroke-width="2.4" stroke-linecap="round" fill="none"/><g class="wn"><path d="M104 62 C92 40 76 18 48 8 C54 20 46 26 36 26 C44 34 38 40 26 42 C40 52 60 60 84 72 C92 74 100 70 104 62 Z" fill="url(#rvW)"/><path d="M96 60 C84 48 70 36 54 26 M88 64 C74 56 60 48 44 40" stroke="#3d4570" stroke-width="2" fill="none" opacity=".7"/></g></svg>'+'</div>';
+const stage=st.querySelector('.stage');stage.parentNode.insertBefore(w,stage.nextSibling);
+const pos=()=>{w.style.top=(stage.offsetTop+stage.offsetHeight*.42)+'px'};pos();addEventListener('resize',pos);
+new IntersectionObserver(e=>w.classList.toggle('on',e[0].isIntersecting),{threshold:.25}).observe(stage);
 })();
 </script>
 </body>
