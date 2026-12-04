@@ -704,7 +704,12 @@ if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Intro einmal pro Besuch
 const I=document.getElementById('lux-intro');
-if(I){if(calm||sessionStorage.getItem('lxI')){I.remove()}else{try{sessionStorage.setItem('lxI',1)}catch(e){}document.documentElement.style.overflow='hidden';setTimeout(()=>{I.classList.add('go');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),1600)},2300)}}
+if(I){if(calm||sessionStorage.getItem('lxI')){I.remove()}else{try{sessionStorage.setItem('lxI',1)}catch(e){}document.documentElement.style.overflow='hidden';
+ // Bling-Sound, wenn der Kreis um das Emblem erscheint
+ const B=new Audio('audio/bling.mp3');B.volume=.7;let rung=0;
+ const ring=()=>{if(rung||!I.isConnected)return;B.play().then(()=>{rung=1}).catch(()=>{})};
+ setTimeout(ring,150);['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,ring,{once:true,passive:true}));
+ setTimeout(()=>{I.classList.add('go');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),1600)},2300)}}
 // Fortschrittsfaden
 const P=document.getElementById('lux-prog');
 const up=()=>{const h=document.documentElement.scrollHeight-innerHeight;P.style.transform='scaleX('+(h>0?scrollY/h:0)+')'};addEventListener('scroll',up,{passive:true});up();
