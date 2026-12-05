@@ -48,6 +48,7 @@ a{color:var(--goldd)}
 </style>
 <div class="splash" id="splash" aria-hidden="true"><img id="splashimg" src="" alt=""><p>Internationale Freikirche für Köln</p></div>
 <div class="app">
+<div class="bgv" aria-hidden="true"><video muted loop playsinline preload="none" poster="video/predigt.jpg"><source src="video/predigt.mp4" type="video/mp4"></video></div>
 
 <style>
 .top{display:flex;align-items:center;gap:12px;padding:18px 18px 10px}
@@ -79,6 +80,11 @@ a{color:var(--goldd)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 4px;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--ink);min-height:80px}
 .tile svg{width:24px;height:24px;stroke:var(--goldd);fill:none;stroke-width:1.8}
+.bgv{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:-1;opacity:0;transition:opacity .7s;pointer-events:none;overflow:hidden}
+.bgv video{width:100%;height:100%;object-fit:cover;filter:blur(1.5px)}
+.bgv::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,11,12,.62),rgba(11,11,12,.86) 55%,rgba(11,11,12,.92))}
+.app.bg{background:transparent}.app.bg .bgv{opacity:1}
+.app.bg .card{background:rgba(22,23,26,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 </style>
 <main id="v-start" class="view">
   <div class="hero">
@@ -565,6 +571,7 @@ showLive();setInterval(showLive,60000);
 /* Navigation */
 function route(){const h=(location.hash||'#start').slice(1);const id=['start','termine','gebet','predigten','mehr','verwaltung'].includes(h)?h:'start';
  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id));
+ {const bg=id==='termine'||id==='gebet',ap=$('.app'),vd=$('.bgv video');ap.classList.toggle('bg',bg);if(vd){if(bg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){vd.play().catch(()=>{})}else vd.pause()}}
  $$('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+id));
  $$('.tabs a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));window.scrollTo(0,0)}
 $$('[data-open]').forEach(a=>a.addEventListener('click',()=>{const d=$('#d-'+a.dataset.open);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50)}}));
