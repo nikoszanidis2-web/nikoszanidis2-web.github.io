@@ -237,6 +237,10 @@ footer details p{max-width:44em}
 #lux-intro circle{fill:none;stroke:#b8925a;stroke-width:1;stroke-dasharray:408;stroke-dashoffset:408;animation:lxDraw 1.5s .1s ease forwards}
 #lux-intro .nm{font-family:"Cormorant Garamond",serif;color:#f7f3ec;font-size:22px;letter-spacing:.42em;text-transform:uppercase;opacity:0;animation:lxUp 1s .9s ease forwards;padding-left:.42em;text-align:center}
 #lux-intro .sub{font-family:"Pinyon Script",cursive;color:#d9bd8c;font-size:26px;opacity:0;animation:lxUp 1s 1.15s ease forwards}
+#lux-intro{cursor:default}#lux-intro.wait{cursor:pointer}
+#lux-intro .tap{font-family:"Cormorant Garamond",serif;color:#d9bd8c;font-size:12px;letter-spacing:.38em;text-transform:uppercase;padding-left:.38em;margin-top:14px;opacity:0;transition:opacity .8s}
+#lux-intro.wait .tap{opacity:1;animation:lxTap 2.2s 1s ease-in-out infinite}
+@keyframes lxTap{0%,100%{opacity:1}50%{opacity:.35}}
 @keyframes lxDraw{to{stroke-dashoffset:0}}@keyframes lxIn{to{opacity:1;transform:none}}@keyframes lxUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 /* Goldener Fortschrittsfaden oben */
 #lux-prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:10000;background:linear-gradient(90deg,#8a6a2e,#f1d9a6,#b8925a);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
@@ -373,7 +377,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
 </style>
 </head>
 <body>
-<div id="lux-intro" aria-hidden="true"><div class="in"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="65"/></svg><img src="img/emblem.jpg" alt=""></div><p class="nm">Nikos Kezantzanidis</p><p class="sub">Worte, die tragen</p></div></div>
+<div id="lux-intro" aria-hidden="true"><div class="in"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="65"/></svg><img src="img/emblem.jpg" alt=""></div><p class="nm">Nikos Kezantzanidis</p><p class="sub">Worte, die tragen</p><p class="tap">Zum Eintreten tippen</p></div></div>
 <div id="lux-prog"></div><div id="lux-cur"></div>
 <header id="hd">
  <div class="bar">
@@ -722,10 +726,12 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const I=document.getElementById('lux-intro');
 if(I){if(calm||sessionStorage.getItem('lxI')){I.remove()}else{try{sessionStorage.setItem('lxI',1)}catch(e){}document.documentElement.style.overflow='hidden';
  // Bling-Sound, wenn der Kreis um das Emblem erscheint
- const B=new Audio('audio/bling.mp3');B.volume=.7;let rung=0;
- const ring=()=>{if(rung||!I.isConnected)return;B.play().then(()=>{rung=1}).catch(()=>{})};
- setTimeout(ring,150);['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,ring,{once:true,passive:true}));
- setTimeout(()=>{I.classList.add('go');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),1600)},2300)}}
+ // Blockiert der Browser den Ton, wartet das Intro auf einen Tipp – so ist der Bling immer zu hören
+ const B=new Audio('audio/bling.mp3');B.preload='auto';B.volume=.7;let done=0,waiting=0;
+ const lift=d=>{if(done)return;done=1;setTimeout(()=>{I.classList.add('go');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),1600)},d)};
+ const tap=e=>{if(!waiting||done)return;if(e&&e.cancelable)e.preventDefault();waiting=0;I.classList.remove('wait');B.currentTime=0;B.play().catch(()=>{});lift(1100)};
+ ['click','touchend','keydown'].forEach(ev=>I.addEventListener(ev,tap));addEventListener('keydown',tap);
+ setTimeout(()=>{B.play().then(()=>lift(2150)).catch(()=>{waiting=1;setTimeout(()=>{if(waiting)I.classList.add('wait')},1400)})},150)}}
 // Fortschrittsfaden
 const P=document.getElementById('lux-prog');
 const up=()=>{const h=document.documentElement.scrollHeight-innerHeight;P.style.transform='scaleX('+(h>0?scrollY/h:0)+')'};addEventListener('scroll',up,{passive:true});up();
