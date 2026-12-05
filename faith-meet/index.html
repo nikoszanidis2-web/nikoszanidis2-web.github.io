@@ -56,10 +56,20 @@ textarea.in{min-height:96px;resize:vertical}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .thumbs button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
 .fu{animation:fu .4s ease both}@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#bgv,#bgveil{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:none;pointer-events:none}
+#bgv{object-fit:cover;object-position:50% 25%}
+#bgveil{background:linear-gradient(180deg,rgba(251,247,239,.86) 0%,rgba(251,247,239,.5) 45%,rgba(251,247,239,.84) 100%)}
+@media(prefers-color-scheme:dark){#bgveil{background:linear-gradient(180deg,rgba(28,11,21,.84) 0%,rgba(28,11,21,.55) 45%,rgba(28,11,21,.86) 100%)}}
+body.vid #bgv,body.vid #bgveil{display:block}
+body.vid #app{background:transparent}
+.warn{margin:12px 0;padding:14px;border-radius:18px;background:#FFF1D6;border:1.5px solid #D9A441;color:#5C3D08}
+.warn b{display:block;font-size:15px;margin-bottom:4px}
+.mod{padding:16px;margin-bottom:12px}.mod p.q{margin:10px 0 0;padding-left:12px;border-left:2px solid var(--gold)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<video id="bgv" src="promo.mp4" poster="promo.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video><div id="bgveil" aria-hidden="true"></div>
 <div id="app"><p style="text-align:center;padding:40vh 20px 0;color:var(--muted)">Faith Meet wird geladen …</p></div>
 <script src="supabase.js"></script>
 <script>
@@ -91,7 +101,9 @@ const localDate=d=>{const z=new Date(d);return new Date(z.getTime()-z.getTimezon
 
 const S={session:null,me:null,isAdmin:false,view:'welcome',err:'',msg:'',busy:false,
  filter:{gender:'',look:'',min:18,max:60},deck:[],liked:new Set(),skipped:new Set(),
- matches:[],chat:null,msgs:[],chan:null,urls:{},sheet:null,reports:[]};
+ matches:[],chat:null,msgs:[],chan:null,urls:{},sheet:null,reports:[],scamOk:new Set(),scamMine:false,mpDone:(()=>{try{return JSON.parse(localStorage.getItem('fm-mp')||'[]')}catch(e){return[]}})()};
+const SCAM=/(geld|überweis|iban|kontonummer|bankdaten|krypto|bitcoin|crypto|money|bank account|pay ?pal|western union|gutschein|gift ?card|customs|zollgebühr|whats ?app|telegram|χρήμα|λεφτ|τράπεζ|κρυπτο)/i;
+const MP=[['Kommunikation & Liebe','Wie zeigst du Liebe – und wie empfängst du sie am liebsten?','Wie wollen wir reden, wenn einer von uns verletzt ist?'],['Glaube im Alltag','Wie wollen wir als Paar beten und die Bibel lesen?','In welche Gemeinde gehen wir gemeinsam – und wie bringen wir uns ein?'],['Familie & Kinder','Wünschst du dir Kinder – und wie sollen sie den Glauben kennenlernen?','Wie viel Nähe wünschst du dir zu unseren Herkunftsfamilien?'],['Geld & Geben','Wie gehst du mit Geld, Schulden und Sparen um?','Was bedeutet Geben, zum Beispiel der Zehnte, für dich?'],['Streit & Vergebung','Wie hast du Streit in deiner Familie erlebt?','Was hilft dir, wirklich zu vergeben?'],['Erwartungen & Zukunft','Wie stellst du dir die Aufgaben im Alltag vor?','Was ist dir für unsere gemeinsame Zukunft am wichtigsten?']];
 
 function set(p){Object.assign(S,p);render()}
 async function signed(paths){
@@ -189,6 +201,7 @@ V.register=()=>`${top('Registrieren','welcome')}<form class="scr" id="fReg" nova
  <label class="lbl" for="em">E-Mail</label><input class="in" id="em" type="email" autocomplete="email" required>
  <label class="lbl" for="pw">Passwort (mind. 8 Zeichen)</label><input class="in" id="pw" type="password" autocomplete="new-password" minlength="8" required>
  <label style="display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px"><input type="checkbox" id="adult" style="width:22px;height:22px;flex:none;margin:1px 0 0"> Ich bin mindestens 18 Jahre alt und stimme zu, dass meine Profildaten für andere Mitglieder sichtbar sind.</label>
+ <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px"><input type="checkbox" id="consent" style="width:22px;height:22px;flex:none;margin:1px 0 0"> Ich willige ausdrücklich ein, dass Faith Meet meine Angaben zu Glauben, Konfession und Gemeinde verarbeitet (Art. 9 DSGVO). Ich kann das jederzeit widerrufen, indem ich mein Profil lösche.</label>
  ${msgLine()}<button class="btn bp" style="margin-top:22px" ${S.busy?'disabled':''}>Konto erstellen</button>
  <p class="note" style="text-align:center;margin-top:16px">Du bekommst eine E-Mail zur Bestätigung.</p></form>`;
 V.login=()=>`${top('Anmelden','welcome')}<form class="scr" id="fLogin" novalidate>
@@ -258,7 +271,7 @@ V.discover=()=>{const p=S.deck[0];
  :`<div class="card" style="padding:32px 24px;text-align:center">${LOGO(72)}<p class="sf" style="font-size:24px;margin:16px 0 6px">Gerade niemand Neues</p><p class="note" style="margin:0">Faith Meet ist noch jung. Schau bald wieder vorbei oder lade Freunde aus deiner Gemeinde ein.</p></div>`}
  </div>`};
 
-V.matches=()=>`${top('Matches')}<div class="scr">${S.matches.length?S.matches.map(m=>`<button class="row" data-chat="${m.id}">${pic(m.other,52)}<div style="flex:1"><b>${esc(m.other.display_name)}</b>, ${age(m.other.birth_date)}<div class="note">${esc(m.other.church||m.other.city||'')}</div></div>${ic('chat')}</button>`).join('')
+V.matches=()=>`${top('Matches')}<div class="scr"><button class="card row" data-go="marriage" style="padding:14px 16px;margin-bottom:14px;border:1px solid var(--gold);border-radius:22px"><span class="mono" style="width:48px;height:48px;background:var(--plum);color:#E8C98E">${ic('heart')}</span><div style="flex:1"><span class="note" style="font-weight:700">FÜR PAARE</span><div class="sf" style="font-size:22px;font-weight:600;line-height:1.15">Ehevorbereitung</div><div class="note">${S.mpDone.length}/6 Themen besprochen</div></div>›</button>${S.matches.length?S.matches.map(m=>`<button class="row" data-chat="${m.id}">${pic(m.other,52)}<div style="flex:1"><b>${esc(m.other.display_name)}</b>, ${age(m.other.birth_date)}<div class="note">${esc(m.other.church||m.other.city||'')}</div></div>${ic('chat')}</button>`).join('')
  :`<div class="card" style="padding:28px 24px;text-align:center"><p class="sf" style="font-size:24px;margin:0 0 6px">Noch keine Matches</p><p class="note" style="margin:0">Wenn ihr euch gegenseitig ein Herz gebt, könnt ihr hier schreiben.</p></div>`}</div>`;
 
 V.chat=()=>{const o=S.chat.other;return `<div class="top" style="position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line);padding-bottom:10px">
@@ -266,11 +279,17 @@ V.chat=()=>{const o=S.chat.other;return `<div class="top" style="position:sticky
  <button class="ib" data-act="more" data-id="${o.id}" aria-label="Melden oder blockieren">${ic('more')}</button></div>
  <div class="scr" style="padding-bottom:150px"><div id="msgs">${msgsHtml()}</div></div>
  <form id="fMsg" style="position:fixed;bottom:calc(60px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;gap:8px;padding:10px 12px;background:var(--bg);border-top:1px solid var(--line);z-index:4">
-  <input class="in" id="mt" placeholder="Nachricht schreiben …" maxlength="2000" autocomplete="off" aria-label="Nachricht">
+  <button type="button" class="ib" data-act="mpq" aria-label="Gesprächsfragen" style="width:50px;height:50px;color:var(--gt)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg></button><input class="in" id="mt" placeholder="Nachricht schreiben …" maxlength="2000" autocomplete="off" aria-label="Nachricht">
   <button class="ib" style="background:var(--berry);color:#fff;border:0;width:50px;height:50px" aria-label="Senden">${ic('send')}</button></form>`};
-const msgsHtml=()=>S.msgs.length?S.msgs.map(m=>`<div class="bubble ${m.sender_id===S.me.id?'me':'them'}">${esc(m.content)}</div>`).join('')
- :`<p class="note" style="text-align:center;margin-top:30px">Ihr habt ein Match! Ein guter Anfang: Was bedeutet dir dein Lieblingsvers?</p>`;
+const scamWarn=()=>{const them=S.msgs.some(m=>m.sender_id!==S.me.id&&SCAM.test(m.content||''));return them&&!S.scamOk.has(S.chat.id)?`<div class="warn" role="alert"><b>Achtung: mögliches Warnzeichen</b>Hier geht es um Geld, Zahlungen oder den Wechsel zu einem anderen Messenger. Das sind typische Zeichen von Liebesbetrug. Schick niemals Geld, Gutscheine oder Krypto an jemanden, den du nicht persönlich kennst – und bleib im Faith-Meet-Chat.<div class="chips" style="margin-top:10px"><button class="chip" style="background:#5C3D08;color:#FFF1D6;border-color:#5C3D08" data-act="more" data-id="${S.chat.other.id}" data-reason="betrug">Melden</button><button class="chip" style="border-color:#D9A441" data-act="scamok">Verstanden</button></div></div>`:''};
+const msgsHtml=()=>(S.msgs.length?S.msgs.map(m=>`<div class="bubble ${m.sender_id===S.me.id?'me':'them'}">${esc(m.content)}</div>`).join('')
+ :`<p class="note" style="text-align:center;margin-top:30px">Ihr habt ein Match! Ein guter Anfang: Was bedeutet dir dein Lieblingsvers?</p>`)+scamWarn()+(S.scamMine?`<div class="warn" role="alert"><b>Bitte kurz innehalten</b>Teile keine Kontodaten, Telefonnummer oder andere Messenger, bevor ihr euch gut kennt. Betrüger versuchen oft, das Gespräch schnell aus der App zu holen. Wenn du sicher bist, tippe noch einmal auf Senden.</div>`:'');
 function renderMsgs(){const el=document.getElementById('msgs');if(el)el.innerHTML=msgsHtml()}
+
+V.marriage=()=>`${top('Ehevorbereitung','matches')}<div class="scr">
+ <p style="margin:0 0 14px">Sechs Gesprächsthemen für Paare, die es ernst meinen. Nehmt euch für jedes Thema einen Abend Zeit – am besten bei einem Spaziergang oder Kaffee. Im Chat findest du die Fragen über das Buch-Symbol.</p>
+ ${MP.map((m,i)=>{const d=S.mpDone.includes(i);return `<div class="card mod"><div style="display:flex;align-items:center;gap:10px"><span class="mono" style="width:36px;height:36px;font-family:Manrope;font-size:14px;font-weight:700;background:${d?'var(--gold)':'var(--field)'};color:${d?'#2A1321':'var(--ink)'}">${d?'✓':i+1}</span><b class="sf" style="font-size:21px;flex:1">${m[0]}</b></div><p class="q">${m[1]}</p><p class="q">${m[2]}</p><button class="chip ${d?'on':''}" style="margin-top:12px" data-mp="${i}" aria-pressed="${d}">${d?'Besprochen ✓':'Als besprochen markieren'}</button></div>`}).join('')}
+ <p class="note">Tipp: Viele Gemeinden bieten Ehevorbereitungskurse an. Sprecht mit eurem Pastor oder eurer Pastorin – Faith Meet ersetzt keine Seelsorge.</p></div>`;
 
 V.profile=()=>{const p=S.me;return `${top('Mein Profil')}<div class="scr">
  <article class="card" style="overflow:hidden">${p.photos?.[0]&&S.urls[p.photos[0]]?`<img class="photo" src="${esc(S.urls[p.photos[0]])}" alt="Dein Foto">`:''}${profileBody(p)}</article>
@@ -293,15 +312,17 @@ V.admin=()=>`${top('Moderation')}<div class="scr">
 function sheetHtml(){if(!S.sheet)return'';const sh=S.sheet;
  if(sh.type==='match')return `<div class="sheet" data-close><div style="text-align:center;background:#4A1830;color:#F5EFE3">${LOGO(80)}<p class="sf" style="font-size:36px;margin:12px 0 4px">Es ist ein Match!</p><p style="color:#EBD5DF;margin:0 0 20px">Du und ${esc(sh.name)} habt euch gegenseitig ein Herz gegeben.</p><button class="btn bg" data-go="matches">Jetzt schreiben</button><button class="btn" style="margin-top:8px;color:#F5EFE3;background:none" data-close>Weiter entdecken</button></div></div>`;
  if(sh.type==='more')return `<div class="sheet" data-close><div><p class="sf" style="font-size:26px;margin:0 0 12px">Melden oder blockieren</p>
-  <label class="lbl" for="rr">Grund</label><select class="in" id="rr">${Object.entries(REASONS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select>
+  <label class="lbl" for="rr">Grund</label><select class="in" id="rr">${Object.entries(REASONS).map(([k,l])=>`<option value="${k}" ${sh.reason===k?'selected':''}>${l}</option>`).join('')}</select>
   <label class="lbl" for="rd">Was ist passiert? (optional)</label><textarea class="in" id="rd" maxlength="1000"></textarea>
   ${msgLine()}<button class="btn bp" style="margin-top:16px" data-act="report">Melden</button>
   <button class="btn bo" style="margin-top:10px;color:var(--red)" data-act="block">Blockieren</button>
   <button class="btn" style="margin-top:6px;background:none" data-close>Abbrechen</button></div></div>`;
+ if(sh.type==='mpq')return `<div class="sheet" data-close><div><p class="sf" style="font-size:26px;margin:0 0 4px">Gesprächsfragen</p><p class="note" style="margin:0 0 8px">Tippe eine Frage an, um sie in deine Nachricht zu übernehmen.</p>${MP.map(m=>`<p class="lbl" style="margin:14px 0 4px">${m[0]}</p>`+[m[1],m[2]].map(q=>`<button class="row" style="min-height:52px" data-q="${esc(q)}">${q}</button>`).join('')).join('')}<button class="btn bo" style="margin-top:16px" data-close>Schließen</button></div></div>`;
  return''}
 
 function render(){
  const v=V[S.view]?S.view:'welcome';
+ const vid=!!S.me&&!['welcome','login','register','reset','newpw','edit'].includes(v);document.body.classList.toggle('vid',vid);const bv=document.getElementById('bgv');if(bv){if(vid&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const pr=bv.play();if(pr&&pr.catch)pr.catch(()=>{})}else bv.pause()}
  $app.innerHTML=V[v]()+(['welcome','login','register','reset','newpw','edit'].includes(v)&&!S.me?'':tabs())+sheetHtml();
 }
 
@@ -310,7 +331,7 @@ const val=id=>document.getElementById(id)?.value.trim()||'';
 async function guard(fn){if(S.busy)return;S.busy=true;S.err='';S.msg='';try{await fn()}catch(e){S.err=e.message||'Etwas ist schiefgelaufen.'}S.busy=false;render()}
 
 $app.addEventListener('click',async e=>{
- const t=e.target.closest('[data-go],[data-act],[data-pick],[data-lang],[data-fg],[data-fl],[data-chat],[data-delphoto],[data-rstat],[data-verify],[data-close]');
+ const t=e.target.closest('[data-go],[data-act],[data-pick],[data-lang],[data-fg],[data-fl],[data-chat],[data-delphoto],[data-rstat],[data-verify],[data-close],[data-mp],[data-q]');
  if(!t)return;
  if(t.hasAttribute('data-close')&&t!==e.target&&!e.target.closest('button'))return;
  if(t.dataset.go){const g=t.dataset.go;S.sheet=null;if(g==='edit')S.form=null;if(S.me||['welcome','login','register','reset'].includes(g))loadView(g);return}
@@ -321,6 +342,8 @@ $app.addEventListener('click',async e=>{
  if(t.dataset.fg!==undefined){S.filter.gender=t.dataset.fg;await loadDeck();render();return}
  if(t.dataset.fl!==undefined){S.filter.look=S.filter.look===t.dataset.fl?'':t.dataset.fl;await loadDeck();render();return}
  if(t.dataset.chat){openChat(t.dataset.chat);return}
+ if(t.dataset.mp!==undefined){const i=+t.dataset.mp;S.mpDone=S.mpDone.includes(i)?S.mpDone.filter(x=>x!==i):[...S.mpDone,i];try{localStorage.setItem('fm-mp',JSON.stringify(S.mpDone))}catch(e){}render();return}
+ if(t.dataset.q){const q=t.dataset.q;S.sheet=null;render();const inp=document.getElementById('mt');if(inp){inp.value=q;inp.focus()}return}
  if(t.dataset.rstat){await guard(async()=>{const{error}=await sb.from('reports').update({status:t.dataset.val}).eq('id',t.dataset.rstat);if(error)throw error;await loadReports()});return}
  if(t.dataset.verify){await guard(async()=>{const{error}=await sb.from('profiles').update({verified:t.dataset.val==='true'}).eq('id',t.dataset.verify);if(error)throw error;await loadReports()});return}
  const a=t.dataset.act;
@@ -333,7 +356,9 @@ $app.addEventListener('click',async e=>{
    const[a1,b1]=[S.me.id,p.id].sort();
    const{data:m}=await sb.from('matches').select('id').eq('user_a',a1).eq('user_b',b1).maybeSingle();
    if(m)S.sheet={type:'match',name:p.display_name};});return}
- if(a==='more'){set({sheet:{type:'more',id:t.dataset.id},err:''});return}
+ if(a==='more'){set({sheet:{type:'more',id:t.dataset.id,reason:t.dataset.reason||''},err:''});return}
+ if(a==='scamok'){S.scamOk.add(S.chat.id);renderMsgs();return}
+ if(a==='mpq'){const keep=document.getElementById('mt')?.value||'';set({sheet:{type:'mpq'}});return}
  if(a==='report'){const id=S.sheet.id;await guard(async()=>{const{error}=await sb.from('reports').insert({reporter_id:S.me.id,reported_id:id,reason:val('rr'),details:val('rd')||null});if(error)throw error;S.sheet=null;S.msg='Danke. Unser Team prüft die Meldung.'});return}
  if(a==='block'){const id=S.sheet.id;await guard(async()=>{const{error}=await sb.from('blocks').insert({blocker_id:S.me.id,blocked_id:id});if(error&&error.code!=='23505')throw error;S.sheet=null;S.deck=S.deck.filter(p=>p.id!==id);S.msg='Die Person ist blockiert und kann dich nicht mehr sehen oder anschreiben.';if(S.view==='chat'){S.view='matches';await loadMatches()}});return}
  if(a==='delete'){S.sheet=null;if(!document.getElementById('delc')){t.insertAdjacentHTML('afterend',`<div id="delc" class="card" style="padding:16px;margin-top:8px"><p style="margin:0 0 12px">Dein Profil, deine Likes, Matches und Nachrichten werden endgültig gelöscht.</p><button class="btn" style="background:var(--red);color:#fff" data-act="delete2">Endgültig löschen</button></div>`)}return}
@@ -361,7 +386,8 @@ $app.addEventListener('submit',async e=>{
  e.preventDefault();const id=e.target.id;
  if(id==='fReg')return guard(async()=>{
   if(!document.getElementById('adult').checked)throw new Error('Bitte bestätige, dass du mindestens 18 bist.');
-  const{data,error}=await sb.auth.signUp({email:val('em'),password:document.getElementById('pw').value,options:{emailRedirectTo:location.origin+location.pathname}});
+  if(!document.getElementById('consent').checked)throw new Error('Bitte willige in die Verarbeitung deiner Glaubensangaben ein – ohne sie funktioniert Faith Meet nicht.');
+  const{data,error}=await sb.auth.signUp({email:val('em'),password:document.getElementById('pw').value,options:{emailRedirectTo:location.origin+location.pathname,data:{faith_consent_at:new Date().toISOString()}}});
   if(error)throw error;
   if(!data.session)S.msg='Fast fertig! Bitte bestätige deine E-Mail-Adresse über den Link, den wir dir geschickt haben.';
  });
@@ -381,7 +407,9 @@ $app.addEventListener('submit',async e=>{
   if(removed.length)await sb.storage.from('profile-photos').remove(removed);
   S.me=data;S.form=null;await loadView('profile');S.msg='Gespeichert.';
  });
- if(id==='fMsg'){const inp=document.getElementById('mt');const text=inp.value.trim();if(!text)return;inp.value='';
+ if(id==='fMsg'){const inp=document.getElementById('mt');const text=inp.value.trim();if(!text)return;
+  if(SCAM.test(text)&&!S.scamMine){S.scamMine=true;renderMsgs();scrollChat();return}
+  S.scamMine=false;inp.value='';
   const{data,error}=await sb.from('messages').insert({match_id:S.chat.id,sender_id:S.me.id,content:text}).select().single();
   if(error){S.err='Nachricht konnte nicht gesendet werden.';inp.value=text;render();return}
   if(!S.msgs.some(x=>x.id===data.id))S.msgs.push(data);renderMsgs();scrollChat();}
