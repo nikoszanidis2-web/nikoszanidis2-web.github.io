@@ -79,7 +79,8 @@ nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--gold)}
 .feat p{color:var(--soft);max-width:30em}
 .gal{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(16px,2vw,28px);margin-top:clamp(56px,8vw,120px)}
 .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-.tvid{margin-top:clamp(16px,2vw,28px)}.tvid video{display:block;width:100%;aspect-ratio:16/9;background:#0e0d0b;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.ad.tv{background:#0e0d0b;align-self:center}.ad.tv::after{display:none}.ad.tv video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tsnd{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgb(217 189 140/.7);background:rgb(14 13 11/.55);color:var(--goldl);cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}.tsnd svg{width:20px;height:20px}
 @media(max-width:700px){.gal{grid-template-columns:1fr}.gal img{aspect-ratio:4/3}}
 .btn.soon{cursor:default}.btn.soon:hover{background:var(--gold)}
 .badge{position:absolute;top:22px;right:22px;z-index:2;width:104px;height:104px;border-radius:50%;background:var(--black);color:var(--goldl);display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.1;box-shadow:0 0 0 1px var(--gold) inset,0 0 0 6px var(--black) inset,0 0 0 7px rgb(184 146 90/.6) inset,0 12px 30px rgb(0 0 0/.3)}
@@ -413,8 +414,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
   </div>
  </div>
 </div>
-<div class="wrap gal"><div class="ad"><img src="img/todesschatten-hero.jpg" alt="Das Buch auf einem hellen Sofa"><div class="adtxt"><p class="eyebrow">Die Autobiografie</p><h3>Mein Leben.<br><em>Meine Geschichte.</em></h3><p class="when">In Kürze erhältlich</p></div></div><img src="img/todesschatten-raum.jpg" alt="Das Buch in einem hellen Raum"></div>
-<div class="wrap tvid"><video src="video/todesschatten.mp4" poster="video/todesschatten.jpg" controls playsinline preload="metadata" aria-label="Video: Trailer zur Autobiografie"></video></div></section>
+<div class="wrap gal"><div class="ad tv"><video id="tvv" src="video/todesschatten.mp4" poster="video/todesschatten.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video: Trailer zur Autobiografie"></video><button class="tsnd" id="tvs" type="button" aria-label="Ton einschalten"></button></div><img src="img/todesschatten-raum.jpg" alt="Das Buch in einem hellen Raum"></div></section>
 
 <section class="band dark word" id="wort"><div class="wrap">
  <div class="wcard">
@@ -813,6 +813,13 @@ function init(){if(!(window.YT&&YT.Player))return setTimeout(init,300);
 init();
 var mb=document.getElementById('mp-btn');if(mb)mb.addEventListener('click',function(){if(playing&&sp)sp.pauseVideo();});
 document.addEventListener('click',function(e){if(playing&&sp&&e.target.closest('#kids .ksnd'))sp.pauseVideo();},true);
+})();
+</script>
+<script>
+(function(){const v=document.getElementById('tvv'),b=document.getElementById('tvs');if(!v||!b)return;
+const on='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',off='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+b.innerHTML=off;v.muted=true;v.play().catch(()=>{});
+b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=v.currentTime;v.play().catch(()=>{})}b.innerHTML=v.muted?off:on;b.setAttribute('aria-label',v.muted?'Ton einschalten':'Ton ausschalten')});
 })();
 </script>
 </body>
