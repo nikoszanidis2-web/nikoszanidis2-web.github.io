@@ -723,16 +723,22 @@ if(!calm&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=
 <script>
 (function(){
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Intro einmal pro Besuch
+// Intro bei jedem Seitenaufruf; Ton bei Bedarf durch bewusste Interaktion starten.
 const I=document.getElementById('lux-intro');
-if(I){if(calm||sessionStorage.getItem('lxI')){I.remove()}else{try{sessionStorage.setItem('lxI',1)}catch(e){}document.documentElement.style.overflow='hidden';
- // Bling-Sound, wenn der Kreis um das Emblem erscheint
- // Blockiert der Browser den Ton, wartet das Intro auf einen Tipp – so ist der Bling immer zu hören
- const B=new Audio('audio/bling.mp3');B.preload='auto';B.volume=.7;let done=0,waiting=0;
- const lift=d=>{if(done)return;done=1;setTimeout(()=>{I.classList.add('go');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),1600)},d)};
- const tap=e=>{if(!waiting||done)return;if(e&&e.cancelable)e.preventDefault();waiting=0;I.classList.remove('wait');B.currentTime=0;B.play().catch(()=>{});lift(1100)};
- ['click','touchend','keydown'].forEach(ev=>I.addEventListener(ev,tap));addEventListener('keydown',tap);
- setTimeout(()=>{B.play().then(()=>lift(2150)).catch(()=>{waiting=1;setTimeout(()=>{if(waiting)I.classList.add('wait')},1400)})},150)}}
+if(I){if(calm){I.remove()}else{
+ document.documentElement.style.overflow='hidden';
+ const B=new Audio('audio/bling.mp3');B.preload='auto';B.volume=1;
+ let done=false,waiting=false,busy=false;
+ const hint=I.querySelector('.tap');
+ const lift=d=>{if(done)return;done=true;setTimeout(()=>{I.classList.add('go');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),1600)},d)};
+ const wait=()=>{if(done)return;waiting=true;I.classList.add('wait');I.removeAttribute('aria-hidden');I.setAttribute('role','button');I.setAttribute('tabindex','0');I.setAttribute('aria-label','Mit Ton eintreten');if(hint)hint.textContent='Zum Eintreten mit Ton tippen';};
+ const play=async()=>{if(done||busy)return;busy=true;try{B.currentTime=0;await B.play();waiting=false;I.classList.remove('wait');lift(2150)}catch(e){wait()}finally{busy=false}};
+ const tap=e=>{if(done)return;if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;if(e.cancelable)e.preventDefault();if(waiting||!busy)play()};
+ I.addEventListener('click',tap);I.addEventListener('keydown',tap);
+ B.addEventListener('error',()=>{if(done)return;wait();if(hint)hint.textContent='Ton nicht verfügbar – zum Eintreten tippen';I.addEventListener('click',()=>lift(0),{once:true});});
+ setTimeout(play,150);
+ setTimeout(()=>{if(!done&&waiting){const skip=document.createElement('button');skip.type='button';skip.textContent='Ohne Ton eintreten';skip.style.cssText='background:none;border:0;color:#d9bd8c;font:inherit;cursor:pointer;padding:12px';skip.addEventListener('click',e=>{e.stopPropagation();lift(0)});I.querySelector('.in').appendChild(skip)}},5000);
+}}
 // Fortschrittsfaden
 const P=document.getElementById('lux-prog');
 const up=()=>{const h=document.documentElement.scrollHeight-innerHeight;P.style.transform='scaleX('+(h>0?scrollY/h:0)+')'};addEventListener('scroll',up,{passive:true});up();
