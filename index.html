@@ -738,17 +738,16 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Intro bei jedem Seitenaufruf; Ton bei Bedarf durch bewusste Interaktion starten.
 const I=document.getElementById('lux-intro');
 if(I){if(calm){I.remove()}else{
- // Ton geht auf Handys erst nach einem Tipp. Ein Tipp = Bling + Funkeln, dann öffnet sich die Seite.
+ // Kein Tippen nötig: Siegel funkelt von selbst, Seite öffnet sich von selbst.
+ // Leiser, sanfter Bling – nur wenn der Browser Ton ohne Tippen erlaubt (Handys blockieren das).
  document.documentElement.style.overflow='hidden';
- const B=new Audio('audio/bling.mp3');B.preload='auto';B.volume=1;
- const hint=I.querySelector('.tap');
+ const B=new Audio('audio/bling.mp3');B.preload='auto';B.volume=.3;
  let done=false,started=false;
  const lift=d=>{if(done)return;done=true;setTimeout(()=>{I.classList.add('go');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),1600)},d)};
- const go=()=>{if(started)return;started=true;I.classList.remove('wait');I.classList.add('shine');lift(2000)};
- // Erst versuchen, ohne Tippen zu spielen (klappt manchmal am Computer)
- setTimeout(()=>{if(started)return;B.currentTime=0;const pr=B.play();if(pr&&pr.then)pr.then(go).catch(()=>{I.classList.add('wait');I.setAttribute('role','button');I.setAttribute('aria-label','Zum Eintreten tippen')})},1400);
- const tap=e=>{if(started)return;if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;try{B.currentTime=0;B.play().catch(()=>{})}catch(x){}go()};
- I.addEventListener('click',tap);I.addEventListener('keydown',tap);
+ const go=()=>{if(started)return;started=true;I.classList.add('shine');try{B.currentTime=0;const pr=B.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(x){}lift(2000)};
+ setTimeout(go,1400);
+ // Wer während des Intros tippt, hört den Bling trotzdem
+ I.addEventListener('click',()=>{try{if(B.paused){B.currentTime=0;B.play().catch(()=>{})}}catch(x){}go()});
 }}
 // Fortschrittsfaden
 const P=document.getElementById('lux-prog');
