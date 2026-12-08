@@ -171,6 +171,12 @@ footer .top{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;a
 footer .shops{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 footer .top img{width:110px;height:110px;border-radius:50%;object-fit:cover}
 footer h2{color:var(--ivory);font-size:clamp(30px,3.4vw,42px);font-weight:300}
+footer .wap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.wap-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 30px;border-radius:40px;font-family:"Pinyon Script",cursive;font-size:27px;line-height:1;color:#2a1a0a;text-decoration:none;background:linear-gradient(135deg,#7a5524 0%,#c79a55 28%,#f3dca6 50%,#b8864a 72%,#6e4a1f 100%);border:1px solid #f1d9a6;box-shadow:0 0 0 rgb(241 217 166/0);animation:wapPulse 2.2s ease-in-out infinite}
+.wap-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 250 235/.85) 50%,transparent 70%);background-size:250% 100%;background-position:150% 0;animation:wapShine 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes wapPulse{0%,100%{box-shadow:0 0 6px 0 rgb(241 217 166/.25)}50%{box-shadow:0 0 26px 6px rgb(241 217 166/.75)}}
+@keyframes wapShine{0%,35%{background-position:150% 0}75%,100%{background-position:-50% 0}}
+@media(prefers-reduced-motion:reduce){.wap-btn,.wap-btn::after{animation:none}}
 footer .bottom{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--ivory)}
 footer details p{max-width:44em}
@@ -513,7 +519,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
 <footer><div class="wrap">
  <div class="top">
   <div class="shops"><a class="link" style="color:var(--ivory)" href="https://www.amazon.de/s?k=Nikos+Kezantzanidis&i=stripbooks" target="_blank" rel="noopener">Zum Amazon-Shop</a><a class="link" style="color:var(--ivory)" href="https://www.thalia.de/suche?sq=Nikos+Kezantzanidis" target="_blank" rel="noopener">Auch bei Thalia erhältlich</a></div>
-  <a href="wappen.html" aria-label="Das Siegel – was mein Name bedeutet"><img src="img/emblem.jpg" alt=""></a>
+  <div class="wap"><a href="wappen.html" aria-label="Bedeutung des Wappens"><img src="img/emblem.jpg" alt=""></a><a class="wap-btn" href="wappen.html">Bedeutung des Wappens</a></div>
  </div>
  <div class="bottom">
   <span>© <span id="yr"></span> Nikos Kezantzanidis</span>
