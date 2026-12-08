@@ -384,7 +384,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
 </style>
 </head>
 <body>
-<div id="lux-intro" aria-hidden="true"><div class="in"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="65"/></svg><img src="img/emblem.jpg" alt=""></div><p class="nm">Nikos Kezantzanidis</p><p class="sub">Worte, die tragen</p></div></div>
+<div id="lux-intro" aria-hidden="true"><div class="in"><div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="65"/></svg><img src="img/emblem.jpg" alt=""></div><p class="nm">Nikos Kezantzanidis</p><p class="sub">Worte, die tragen</p><p class="tap">Zum Eintreten tippen</p></div></div>
 <div id="lux-prog"></div><div id="lux-cur"></div>
 <header id="hd">
  <div class="bar">
@@ -732,15 +732,17 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Intro bei jedem Seitenaufruf; Ton bei Bedarf durch bewusste Interaktion starten.
 const I=document.getElementById('lux-intro');
 if(I){if(calm){I.remove()}else{
- // Intro läuft von allein: Medaille glänzt auf, dann öffnet sich die Seite. Kein Tippen nötig.
+ // Ton geht auf Handys erst nach einem Tipp. Ein Tipp = Bling + Funkeln, dann öffnet sich die Seite.
  document.documentElement.style.overflow='hidden';
  const B=new Audio('audio/bling.mp3');B.preload='auto';B.volume=1;
- let done=false;
- const lift=()=>{if(done)return;done=true;I.classList.add('go');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),1600)};
- // Glanz + Ton (falls der Browser Ton ohne Tippen erlaubt)
- setTimeout(()=>{I.classList.add('shine');try{B.currentTime=0;const pr=B.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}},1500);
- setTimeout(lift,3300);
- I.addEventListener('click',lift);
+ const hint=I.querySelector('.tap');
+ let done=false,started=false;
+ const lift=d=>{if(done)return;done=true;setTimeout(()=>{I.classList.add('go');document.documentElement.style.overflow='';setTimeout(()=>I.remove(),1600)},d)};
+ const go=()=>{if(started)return;started=true;I.classList.remove('wait');I.classList.add('shine');lift(2000)};
+ // Erst versuchen, ohne Tippen zu spielen (klappt manchmal am Computer)
+ setTimeout(()=>{if(started)return;B.currentTime=0;const pr=B.play();if(pr&&pr.then)pr.then(go).catch(()=>{I.classList.add('wait');I.setAttribute('role','button');I.setAttribute('aria-label','Zum Eintreten tippen')})},1400);
+ const tap=e=>{if(started)return;if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;try{B.currentTime=0;B.play().catch(()=>{})}catch(x){}go()};
+ I.addEventListener('click',tap);I.addEventListener('keydown',tap);
 }}
 // Fortschrittsfaden
 const P=document.getElementById('lux-prog');
