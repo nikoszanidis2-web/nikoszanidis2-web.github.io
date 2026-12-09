@@ -160,9 +160,22 @@ a{color:var(--goldd)}
 .pray{min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;padding:0 14px;font-weight:600;font-size:14px}
 .pray[aria-pressed=true]{border-color:var(--gold);color:var(--goldd)}
 .tag{display:inline-block;font-size:12px;background:var(--gold);color:#14161a;border-radius:99px;padding:1px 9px;font-weight:600;margin-left:6px}
+.top{position:relative;z-index:2}.tabs{z-index:6}
+.gbbg{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:linear-gradient(180deg,rgba(11,11,12,.2) 0%,rgba(11,11,12,.5) 40%,rgba(11,11,12,.9) 100%),#0f2a5c url("img/gebet-voll.jpg") 55% 15%/cover;z-index:0;pointer-events:none}
+#v-gebet>.sec{position:relative;z-index:1}
+.gbhead{min-height:34vh;display:flex;align-items:flex-end;padding-bottom:14px}
+.gbhead h2{font-size:36px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+#v-gebet .card{background:rgba(22,23,26,.7);border-color:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#v-gebet .note,#v-gebet .pr .meta{color:#ddd8cd}
+#v-gebet .pr{border-color:rgba(255,255,255,.18)}
+#v-gebet .sec>h2{text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.photo{position:relative;border-radius:20px;overflow:hidden;min-height:160px;display:flex;align-items:flex-end;padding:18px;background:#0f2a5c url("img/gebet.jpg") center 30%/cover;box-shadow:0 14px 30px rgba(0,0,0,.35);margin-bottom:16px}
+.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 35%,rgba(11,11,12,.85) 100%)}
+.photo>*{position:relative;color:#fff;margin:0;font-weight:600;font-size:15px}
 </style>
 <main id="v-gebet" class="view">
-  <section class="sec" style="margin-top:8px"><h2 data-i="h_wall">Gebetswand</h2>
+  <div class="gbbg" role="img" aria-label="Frau betet mit gefalteten Händen"></div>
+  <section class="sec" style="margin-top:8px"><div class="gbhead"><h2 data-i="h_wall">Gebetswand</h2></div>
     <form class="card" id="pform">
       <label class="field"><span data-i="p_label">Dein Gebetsanliegen</span><textarea id="ptext" rows="3" required maxlength="500" placeholder="Wofür sollen wir beten?"></textarea></label>
       <label class="field"><span data-i="p_name">Name (optional)</span><input id="pname" maxlength="40" autocomplete="given-name"></label>
@@ -263,6 +276,7 @@ a{color:var(--goldd)}
       <ul class="plan" id="plan"></ul></div></details>
 
     <details class="acc" id="d-spenden"><summary data-i="acc_give">Spenden</summary><div class="in">
+      <div class="photo" role="img" aria-label="Frau betet mit gefalteten Händen"><p>Danke, dass du die Gemeinde mitträgst.</p></div>
       <p style="margin-top:0">Als Freikirche erhebt die Gospel Church keine Kirchensteuer. Sie lebt ganz von freiwilligen Spenden und vom Einsatz vieler Ehrenamtlicher.</p>
       <div class="pay"><small>Überweisung · Sparkasse KölnBonn</small>
         <div class="row"><span><b>Gospel Church e.V.</b><br><span class="mono">DE17 3705 0198 1933 7373 04</span></span><button class="cp" data-copy="DE17370501981933737304">IBAN kopieren</button></div></div>
