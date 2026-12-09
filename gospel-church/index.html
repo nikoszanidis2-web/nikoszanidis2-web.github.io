@@ -235,6 +235,52 @@ a{color:var(--goldd)}
     <p class="note">Die Liste enthält Predigten von März 2025 bis heute vom YouTube-Kanal der Gemeinde, dazu zwei ältere aus dem Spotify-Podcast. Ein Tipp öffnet die Predigt auf YouTube oder Spotify. Ältere Predigten seit 2017 findest du im <a href="https://www.youtube.com/@gospelchurchkoln5196">YouTube-Kanal</a> und im <a href="https://open.spotify.com/show/2OA8rSigHamhNf91cu3Bbe">Spotify-Podcast</a>.</p></section>
 </main>
 
+<!-- TAUFE -->
+<style>
+.tfbg{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:0;pointer-events:none;overflow:hidden;background:#0f2a5c url("img/taufe-bild.jpg") 50% 30%/cover}
+.tfbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.1) 0%,rgba(11,11,12,.45) 38%,rgba(11,11,12,.88) 70%,rgba(11,11,12,.95) 100%)}
+#v-taufe>.sec{position:relative;z-index:1}
+#v-taufe .tfhead{min-height:36vh;border-radius:0;padding:0 0 14px;background:none;box-shadow:none}
+#v-taufe .tfhead::before{display:none}
+#v-taufe .card{background:rgba(22,23,26,.72);border-color:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#v-taufe .note{color:#ddd8cd}#v-taufe .sec>h2{text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#v-taufe .tfnext{border-color:rgba(255,255,255,.18)}
+.tfhead{position:relative;border-radius:22px;overflow:hidden;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(160deg,#0f2a5c 0%,#1d4f8f 55%,#3f86c4 100%) center/cover;box-shadow:0 14px 30px rgba(15,42,92,.35)}
+.tfhead::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.25),transparent 55%),linear-gradient(180deg,transparent 40%,rgba(11,11,12,.55) 100%)}
+.tfhead>*{position:relative;margin:0;color:#fff}
+.tfhead h2{font-size:34px;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.tfhead p{font-size:15px;color:#e3ecf8;margin-top:6px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.tfnext{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.tfnext:first-child{padding-top:2px}.tfnext:last-child{border-bottom:0;padding-bottom:2px}
+.tfnext h3{font-family:Inter,sans-serif;font-weight:600;font-size:17px}
+.tfnext p{margin:3px 0 8px;color:var(--mute);font-size:14px}
+.tfbtn{background:var(--gold);border-color:var(--gold);color:#14161a;cursor:pointer}
+.tfempty{text-align:center;padding:10px 4px}
+.tfempty b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;margin-bottom:6px}
+.tfverse{font-family:"DM Serif Display",serif;font-size:20px;line-height:1.3;margin:0 0 6px}
+</style>
+<main id="v-taufe" class="view">
+  <div class="tfbg" role="img" aria-label="Taufe in der Gospel Church Köln"></div>
+  <section class="sec" style="margin-top:8px">
+    <div class="tfhead" id="tfhead"><h2 data-i="h_taufe">Taufe</h2><p data-i="tf_sub">Ein neuer Anfang mit Jesus</p></div>
+  </section>
+  <section class="sec"><h2 data-i="h_tfdates">Nächste Tauftermine</h2>
+    <div class="card" id="tflist"></div>
+    <p class="note">Die Termine werden online aktualisiert. Neue Tauftermine erscheinen hier automatisch, vergangene verschwinden.</p></section>
+  <section class="sec"><h2 data-i="h_tfwhy">Warum Taufe?</h2>
+    <div class="card"><p class="tfverse" id="tfvt"></p><p class="note" id="tfvr" style="margin:0"></p></div></section>
+  <section class="sec"><h2 data-i="h_tfreg">Ich möchte mich taufen lassen</h2>
+    <form class="card" id="tform">
+      <label class="field"><span>Name</span><input required maxlength="60" autocomplete="name"></label>
+      <label class="field"><span>Telefon oder E-Mail</span><input required maxlength="80"></label>
+      <label class="field"><span>Termin</span><select id="tfsel"></select></label>
+      <label class="field"><span>Nachricht (optional)</span><textarea rows="3" maxlength="500"></textarea></label>
+      <button class="btn" type="submit">Anmeldung vorbereiten</button>
+      <div class="ok" id="tfok">Im Prototyp wird nichts gesendet. In der fertigen App geht die Anmeldung direkt an das Gemeindebüro.</div>
+    </form>
+    <p class="note">Fragen zur Taufe beantworten das Büro (gospelchurch.buero@gmail.com) und Pastor Yvan Daddi Ndoumbé (<a href="tel:+4915782480857">01578 2480857</a>).</p></section>
+</main>
+
 <!-- MEHR -->
 <style>
 .acc{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:10px;overflow:hidden}
@@ -307,8 +353,8 @@ a{color:var(--goldd)}
 </main>
 
 <style>
-.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--app);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;min-height:52px;justify-content:center;border-radius:12px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--app);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--mute);text-decoration:none;min-height:52px;justify-content:center;border-radius:12px}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
 .tabs a[aria-current=page]{color:var(--goldd)}
 </style>
@@ -374,6 +420,7 @@ a{color:var(--goldd)}
   <a href="#termine"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="tab_termine">Termine</span></a>
   <a href="#gebet"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9-9.2C1.8 8 4 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8C20 4.5 22.2 8 21 11.8 19 16.6 12 21 12 21z"/></svg><span data-i="tab_gebet">Gebet</span></a>
   <a href="#predigten"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg><span data-i="tab_pred">Predigten</span></a>
+  <a href="#taufe"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></svg><span data-i="tab_taufe">Taufe</span></a>
   <a href="#mehr"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span data-i="tab_mehr">Mehr</span></a>
 </nav>
 </div>
@@ -570,6 +617,23 @@ document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!
  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Kopiert ✓'}catch(err){b.textContent='Bitte lange drücken'}
  setTimeout(()=>b.textContent=old,2000)});
 
+/* Taufe */
+Object.assign(I18N,{tab_taufe:{de:'Taufe',en:'Baptism',fr:'Baptême'},h_taufe:{de:'Taufe',en:'Baptism',fr:'Baptême'},tf_sub:{de:'Ein neuer Anfang mit Jesus',en:'A new beginning with Jesus',fr:'Un nouveau départ avec Jésus'},h_tfdates:{de:'Nächste Tauftermine',en:'Upcoming baptisms',fr:'Prochains baptêmes'},h_tfwhy:{de:'Warum Taufe?',en:'Why baptism?',fr:'Pourquoi le baptême ?'},h_tfreg:{de:'Ich möchte mich taufen lassen',en:'I want to be baptised',fr:'Je veux être baptisé(e)'},tf_none:{de:'Neue Tauftermine folgen bald',en:'New baptism dates coming soon',fr:'Prochaines dates bientôt'},tf_none2:{de:'Sobald die Gemeinde den nächsten Termin festlegt, erscheint er hier automatisch.',en:'As soon as the church sets the next date, it will appear here automatically.',fr:'Dès que l’église fixe la prochaine date, elle apparaît ici automatiquement.'},tf_reg:{de:'Anmelden',en:'Sign up',fr:'S’inscrire'},tf_next:{de:'Nächster möglicher Termin',en:'Next possible date',fr:'Prochaine date possible'}});
+{const tfVerse={de:['Darum gehet hin und lehret alle Völker und taufet sie im Namen des Vaters und des Sohnes und des heiligen Geistes.','Matthäus 28,19 · Luther 1912'],en:['Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost.','Matthew 28:19 · King James Version'],fr:['Allez, faites de toutes les nations des disciples, les baptisant au nom du Père, du Fils et du Saint-Esprit.','Matthieu 28:19 · Louis Segond 1910']};
+ const home='Ernst-Weyden-Straße 13, 51105 Köln';let tfDates=[];
+ function tfRender(){$('#tfvt').textContent=tfVerse[lang][0];$('#tfvr').textContent=tfVerse[lang][1];
+  const now=new Date();const up=tfDates.filter(e=>e&&e.d&&new Date(e.d+'T23:59')>=now).sort((a,b)=>(a.d+(a.t||'')).localeCompare(b.d+(b.t||'')));
+  $('#tflist').innerHTML=up.length?up.map(e=>{const d=new Date(e.d+'T00:00');const g=gcal({title:e.title||t('h_taufe'),d:e.d,t:e.t||'',where:e.where||home});
+   return '<div class="tfnext"><div class="date"><span>'+wd[d.getDay()]+'</span><b>'+d.getDate()+'</b><span>'+mo[d.getMonth()]+'</span></div><div><h3>'+esc(e.title||t('h_taufe'))+'</h3><p>'+(e.t?esc(e.t)+' · ':'')+esc(e.where||home)+(e.txt?'<br>'+esc(e.txt):'')+'</p><div class="evbtns"><button type="button" class="gcal tfbtn" data-tfreg="'+esc(e.d)+'">'+t('tf_reg')+'</button>'+(g?'<a class="gcal" href="'+esc(g)+'">'+t('cal')+'</a>':'')+'</div></div></div>'}).join('')
+   :'<div class="tfempty"><b>'+t('tf_none')+'</b><span class="note">'+t('tf_none2')+'</span></div>';
+  const sel=$('#tfsel'),cur=sel.value;
+  sel.innerHTML=up.map(e=>'<option value="'+esc(e.d)+'">'+wd[new Date(e.d+'T00:00').getDay()]+' '+dm(new Date(e.d+'T00:00'))+' '+e.d.slice(0,4)+(e.t?' · '+esc(e.t):'')+'</option>').join('')+'<option value="">'+t('tf_next')+'</option>';
+  if([...sel.options].some(o=>o.value===cur))sel.value=cur}
+ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-tfreg]');if(!b)return;$('#tfsel').value=b.dataset.tfreg;$('#tform').scrollIntoView({block:'start',behavior:'smooth'})});
+ $('#tform').addEventListener('submit',e=>{e.preventDefault();$('#tfok').style.display='block';const v=$('#tfsel').value;e.target.reset();$('#tfsel').value=v});
+ fetch('taufe.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.termine)){tfDates=j.termine;tfRender()}}).catch(()=>{});
+ renders.push(tfRender);tfRender()}
+
 /* Live-Hinweis */
 function liveState(){const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
  if(d===0&&m>=13*60+50&&m<17*60)return[t('live_now')+': '+t('ev_gd'),wd[0]+' '+t('from')+' 14:00',1];
@@ -584,7 +648,7 @@ renders.push(showLive);
 showLive();setInterval(showLive,60000);
 
 /* Navigation */
-function route(){const h=(location.hash||'#start').slice(1);const id=['start','termine','gebet','predigten','mehr','verwaltung'].includes(h)?h:'start';
+function route(){const h=(location.hash||'#start').slice(1);const id=['start','termine','gebet','predigten','taufe','mehr','verwaltung'].includes(h)?h:'start';
  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id));
  {const bg=id==='termine'||id==='gebet',ap=$('.app'),vd=$('.bgv video');ap.classList.toggle('bg',bg);if(vd){if(bg&&!matchMedia('(prefers-reduced-motion: reduce)').matches){vd.play().catch(()=>{})}else vd.pause()}}
  $$('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+id));
