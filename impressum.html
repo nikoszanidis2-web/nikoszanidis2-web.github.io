@@ -2,11 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; upgrade-insecure-requests; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Impressum &amp; Datenschutz – Nikos Kezantzanidis</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--ivory:#f7f3ec;--black:#0e0d0b;--ink:#1a1814;--soft:#6b6457;--gold:#b8925a;--goldl:#d9bd8c}
 *{box-sizing:border-box}
@@ -70,14 +70,15 @@ footer{background:var(--black);color:#a99f8d;text-align:center;padding:36px 20px
   <h3>2. Hosting (GitHub Pages)</h3>
   <p>Diese Website wird bei GitHub Pages gehostet (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seiten verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs und Browserinformationen, um die Seite auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse an einer sicheren, zuverlässigen Bereitstellung). Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework bzw. Standardvertragsklauseln. Mehr: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
 
-  <h3>3. Schriftarten (Google Fonts)</h3>
-  <p>Für ein einheitliches Schriftbild lädt diese Website Schriftarten von Google Fonts (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei wird Ihre IP-Adresse an Google übertragen. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (einheitliche, ansprechende Darstellung). Mehr: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+  <h3>3. Schriftarten</h3>
+  <p>Die Schriftarten dieser Website sind lokal eingebunden und werden direkt von diesem Server geladen. Dabei findet keine Verbindung zu Google oder anderen Schriftanbietern statt.</p>
 
   <h3>4. Musik und Videos (YouTube)</h3>
-  <p>Für die Musik-Funktion und das Kinderlied wird der YouTube-Player eingebunden (Google Ireland Limited). Dabei können Daten wie Ihre IP-Adresse an YouTube/Google übertragen und Cookies gesetzt werden. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO bzw., soweit erforderlich, Ihre Einwilligung durch Starten der Musik. Mehr: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+  <p>Für die Musik-Funktion, das Kinderlied und die Songs zu den Büchern nutze ich den YouTube-Player (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) im erweiterten Datenschutzmodus (youtube-nocookie.com). Der Player wird erst geladen, wenn Sie auf eine Musik- oder Lied-Schaltfläche tippen. Erst dann werden Daten wie Ihre IP-Adresse an YouTube/Google übertragen, und es können Cookies oder ähnliche Techniken eingesetzt werden. Rechtsgrundlage ist Ihre Einwilligung durch das Antippen (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO, §&nbsp;25 Abs.&nbsp;1 TDDDG). Mehr: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
 
   <h3>5. Gebetsanliegen</h3>
-  <p>Auf der Seite „Gebetsanliegen“ können Sie ein Anliegen senden. Die von Ihnen eingegebenen Daten (z.&nbsp;B. Name, Anliegen, ggf. E-Mail) werden über den Dienst Web3Forms (Web3Forms, <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Datenschutz</a>) an mich per E-Mail weitergeleitet. Für die öffentliche Gebetswand werden freigegebene Anliegen und die Anzahl der Gebete bei Supabase gespeichert (Supabase Inc., Server-Standort in der EU bzw. USA, <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Datenschutz</a>). Ein Anliegen erscheint nur auf der Gebetswand, wenn Sie das wünschen. Rechtsgrundlage ist Ihre Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO), die Sie jederzeit per E-Mail widerrufen können; ich lösche Ihr Anliegen dann umgehend. Zum Schutz vor Spam kann Cloudflare Turnstile (Cloudflare Inc., USA) eingesetzt werden.</p>
+  <p>Auf der Seite „Gebetsanliegen“ können Sie ein Anliegen senden. Die von Ihnen eingegebenen Daten (Anliegen, freiwilliger Name, Ihre Auswahl öffentlich/vertraulich und Ihre Einwilligung) werden über den Dienst Web3Forms (<a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Datenschutz</a>) per E-Mail an mich weitergeleitet; mein Postfach liegt bei Google Gmail. Für die öffentliche Gebetswand werden freigegebene Anliegen und die Anzahl der Gebete bei Supabase gespeichert (Supabase Inc., Server in Frankfurt, EU, <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Datenschutz</a>). Ein Anliegen erscheint nur auf der Gebetswand, wenn Sie das wünschen und ich es freigegeben habe.</p>
+  <p>Gebetsanliegen können Angaben zu Ihrem Glauben oder Ihrer Gesundheit enthalten, also besonders geschützte Daten. Rechtsgrundlage ist daher Ihre ausdrückliche Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a und Art.&nbsp;9 Abs.&nbsp;2 lit.&nbsp;a DSGVO). Sie können sie jederzeit per E-Mail widerrufen; ich lösche Ihr Anliegen dann umgehend. Ansonsten lösche ich Anliegen und die zugehörigen E-Mails spätestens 12 Monate nach Eingang. Zum Schutz vor Spam kann Cloudflare Turnstile (Cloudflare Inc., USA) eingesetzt werden.</p>
 
   <h3>6. Kontakt per E-Mail</h3>
   <p>Wenn Sie mir eine E-Mail schreiben, verwende ich Ihre Angaben nur, um Ihre Anfrage zu beantworten (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b bzw. f DSGVO). Die E-Mails werden über Google Gmail verarbeitet. Ich lösche sie, sobald sie nicht mehr benötigt werden.</p>

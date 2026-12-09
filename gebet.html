@@ -2,12 +2,12 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; upgrade-insecure-requests; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com https://challenges.cloudflare.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://challenges.cloudflare.com; img-src 'self' data:; connect-src 'self' https://jbgkdkijcinpstbpzvxj.supabase.co https://api.web3forms.com; form-action 'self' https://api.web3forms.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gebetsanliegen – Nikos Kezantzanidis</title>
 <meta name="description" content="Gemeinsam im Gebet: Teile dein Gebetsanliegen und bete für andere.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--ivory:#f7f3ec;--paper:#fffdf9;--black:#0e0d0b;--ink:#1a1814;--soft:#6b6457;--gold:#b8925a;--goldl:#d9bd8c;--line:#e4dccd;--err:#9b3b2e}
 *{box-sizing:border-box;min-width:0}
@@ -209,7 +209,7 @@ footer details p{max-width:44em}
      <p><b>Was wird gespeichert?</b> Dein Anliegen, dein freiwilliger Name, deine Auswahl (öffentlich/vertraulich), der Zeitpunkt und deine Einwilligung. Zum Schutz vor Missbrauch wird deine IP-Adresse nur unkenntlich gemacht (gehasht) und nach 7 Tagen gelöscht.</p>
      <p><b>Wozu?</b> Damit für dein Anliegen gebetet werden kann und – nur wenn du es möchtest und nach Freigabe – damit es auf der Gebetswand erscheint.</p>
      <p><b>Rechtsgrundlage:</b> Deine ausdrückliche Einwilligung (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO), da Gebetsanliegen religiöse Überzeugungen oder Gesundheitsangaben enthalten können.</p>
-     <p><b>Wer verarbeitet die Daten?</b> Die Speicherung erfolgt bei Supabase (Server in der EU). Zur automatischen Prüfung auf Spam und unangemessene Inhalte kann der Text an einen KI-Dienst übermittelt werden; zum Bot-Schutz wird Cloudflare Turnstile verwendet. Näheres in der Datenschutzerklärung.</p>
+     <p><b>Wer verarbeitet die Daten?</b> Dein Anliegen wird über den Dienst Web3Forms per E-Mail an mich weitergeleitet (mein Postfach liegt bei Google Gmail). Freigegebene Anliegen für die Gebetswand werden bei Supabase gespeichert (Server in Frankfurt, EU). Zur automatischen Prüfung auf Spam und unangemessene Inhalte kann der Text an einen KI-Dienst übermittelt werden; zum Bot-Schutz kann Cloudflare Turnstile verwendet werden. Näheres in der <a href="impressum.html#datenschutz">Datenschutzerklärung</a>.</p>
      <p><b>Wie lange?</b> Bis du die Löschung verlangst, spätestens 12 Monate nach Eingang.</p>
      <p><b>Deine Rechte:</b> Du kannst deine Einwilligung jederzeit widerrufen und Auskunft oder Löschung verlangen<span id="mailhint"></span>.</p>
     </details>
@@ -384,8 +384,9 @@ loadWall();
 </style>
 <div id="mp-box"><div id="mp-player"></div></div>
 <button id="mp-btn" type="button">♪ Musik abspielen</button>
+<script>window.ytLoad=function(){if(window._ytL)return;window._ytL=1;var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);};</script>
 <script>
-(function(){var ID="KT7xdwgdprU",p=null,ready=false,playing=false,want=false;var btn=document.getElementById("mp-btn"),box=document.getElementById("mp-box");function label(){btn.textContent=playing?"❚❚ Musik pausieren":"♪ Musik abspielen";}window.onYouTubeIframeAPIReady=function(){p=new YT.Player("mp-player",{videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{onReady:function(){ready=true;if(want)p.playVideo();},onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.ENDED){p.seekTo(0);p.playVideo();}label();}}});};var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);btn.addEventListener("click",function(){if(playing){p.pauseVideo();box.classList.remove("open");}else{box.classList.add("open");want=true;if(ready)p.playVideo();}});})();
+(function(){var ID="KT7xdwgdprU",p=null,ready=false,playing=false,want=false;var btn=document.getElementById("mp-btn"),box=document.getElementById("mp-box");function label(){btn.textContent=playing?"❚❚ Musik pausieren":"♪ Musik abspielen";}window.onYouTubeIframeAPIReady=function(){p=new YT.Player("mp-player",{host:"https://www.youtube-nocookie.com",videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{onReady:function(){ready=true;if(want)p.playVideo();},onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.ENDED){p.seekTo(0);p.playVideo();}label();}}});};btn.addEventListener("click",function(){if(playing){p.pauseVideo();box.classList.remove("open");}else{box.classList.add("open");want=true;window.ytLoad();if(ready)p.playVideo();}});})();
 </script>
 </body>
 </html>
