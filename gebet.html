@@ -253,6 +253,7 @@ footer details p{max-width:44em}
  </div>
 </div></footer>
 
+<script src="i18n.js?v=1"></script>
 <script>
 {
 const C = window.GEBET_CONFIG || {};
@@ -282,7 +283,7 @@ f.querySelectorAll('input[name=vis]').forEach(r => r.addEventListener('change', 
 
 if (C.turnstileSiteKey) {
   window.onTurnstile = () => window.turnstile.render('#ts', {
-    sitekey: C.turnstileSiteKey, language: 'de', theme: 'light',
+    sitekey: C.turnstileSiteKey, language: document.documentElement.lang, theme: 'light',
     callback: t => { cfToken = t }, 'expired-callback': () => { cfToken = '' }
   });
   const s = document.createElement('script');
@@ -328,7 +329,7 @@ const wall = $('wall'), msg = $('wallmsg');
 let client = store.get('gebet-client', '');
 if (!client) { client = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36) + Math.random().toString(36).slice(2)); store.set('gebet-client', client); }
 const prayed = new Set(store.get('gebet-prayed', []));
-const fmt = d => new Date(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmt = d => new Date(d).toLocaleDateString(window.NK?window.NK.locale:'de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
 const label = n => n === 1 ? '<b>1</b> Mensch betet' : '<b>' + n + '</b> Menschen beten';
 let all = [], shown = 0; const PAGE = 12;
 

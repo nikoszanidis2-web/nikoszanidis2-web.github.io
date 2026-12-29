@@ -528,6 +528,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:9998;pointer-events:non
  </div>
 </div></footer>
 
+<script src="i18n.js?v=1"></script>
 <script>
 {
 const az='https://www.amazon.de/s?i=stripbooks&k=';
@@ -625,8 +626,9 @@ const V=[
 const now=new Date();const doy=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/864e5);
 let wi=(doy+now.getFullYear()*7)%V.length;
 const wt=document.getElementById('wtext'),wr=document.getElementById('wref'),ws=document.getElementById('wshare'),wn=document.getElementById('wnote');
-const showV=i=>{const[t,r]=V[i];wt.textContent='„'+t+'“';wr.textContent=r;ws.href='https://wa.me/?text='+encodeURIComponent('„'+t+'“ – '+r)};
-document.getElementById('wdate').textContent=now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const NK=window.NK,Q=NK?NK.quote:['„','“'];if(NK&&NK.verses.length===V.length)V.splice(0,V.length,...NK.verses);
+const showV=i=>{const[t,r]=V[i];wt.textContent=Q[0]+t+Q[1];wr.textContent=r;ws.href='https://wa.me/?text='+encodeURIComponent(Q[0]+t+Q[1]+' – '+r)};
+document.getElementById('wdate').textContent=now.toLocaleDateString(NK?NK.locale:'de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 showV(wi);
 document.getElementById('wnext').addEventListener('click',()=>{let j;do{j=Math.floor(Math.random()*V.length)}while(j===wi&&V.length>1);wi=j;showV(wi)});
 document.getElementById('wcopy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(wt.textContent+' – '+wr.textContent);b.textContent='Kopiert ✓'}catch(_){b.textContent='Bitte manuell markieren'}setTimeout(()=>b.textContent='Vers kopieren',2000)});
@@ -651,7 +653,7 @@ const onS=()=>hd.classList.toggle('on',scrollY>40);onS();addEventListener('scrol
 <button id="mp-btn" type="button">♪ Musik abspielen</button>
 <script>window.ytLoad=function(){if(window._ytL)return;window._ytL=1;var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.appendChild(s);};</script>
 <script>
-(function(){var ID="KT7xdwgdprU",p=null,ready=false,playing=false,want=false;var btn=document.getElementById("mp-btn"),box=document.getElementById("mp-box");function label(){btn.textContent=playing?"❚❚ Musik pausieren":"♪ Musik abspielen";}window.onYouTubeIframeAPIReady=function(){p=new YT.Player("mp-player",{host:"https://www.youtube-nocookie.com",videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{onReady:function(){ready=true;if(want)p.playVideo();},onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.ENDED){p.seekTo(0);p.playVideo();}label();}}});};btn.addEventListener("click",function(){if(playing){p.pauseVideo();box.classList.remove("open");}else{box.classList.add("open");want=true;window.ytLoad();if(ready)p.playVideo();}});})();
+(function(){var ID="KT7xdwgdprU",p=null,ready=false,playing=false,want=false;var btn=document.getElementById("mp-btn"),box=document.getElementById("mp-box");function label(){btn.dataset.on=playing?"1":"";btn.textContent=playing?"❚❚ Musik pausieren":"♪ Musik abspielen";}window.onYouTubeIframeAPIReady=function(){p=new YT.Player("mp-player",{host:"https://www.youtube-nocookie.com",videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{onReady:function(){ready=true;if(want)p.playVideo();},onStateChange:function(e){playing=(e.data===YT.PlayerState.PLAYING);if(e.data===YT.PlayerState.ENDED){p.seekTo(0);p.playVideo();}label();}}});};btn.addEventListener("click",function(){if(playing){p.pauseVideo();box.classList.remove("open");}else{box.classList.add("open");want=true;window.ytLoad();if(ready)p.playVideo();}});})();
 </script>
 <script>
 (function(){var ID="tgDzT5wc1-g",kp=null,ready=false,playing=false,want=false,cur=null;
@@ -662,13 +664,13 @@ var btns=[],SONGS={"Eleanas & Eleonoras Abenteuer":{id:"yl5YiPQQznI",n:"Wundervo
 document.querySelectorAll("#kids .stage.vid:not(.nosong)").forEach(function(st){var b=document.createElement("button");b.type="button";b.className="ksnd";var bk=st.closest(".book"),h=bk&&bk.querySelector("h3");b._s=(h&&SONGS[h.textContent.trim()])||{id:ID,n:"Gottes Kind"};st.appendChild(b);btns.push(b);
  b.addEventListener("click",function(e){e.stopPropagation();window.ytLoad();var v=st.querySelector("video");
   if(playing&&cur===b){kp.pauseVideo();return;}
-  var mb=document.getElementById("mp-btn");if(mb&&mb.textContent.indexOf("pausieren")>-1)mb.click();
+  var mb=document.getElementById("mp-btn");if(mb&&mb.dataset.on)mb.click();
   cur=b;want=true;box.classList.add("open");
   if(v){try{v.currentTime=0;v.play();}catch(_){}}
   if(ready)start();
  });});
 function start(){var id=cur?cur._s.id:ID;if(id!==loaded){loaded=id;kp.loadVideoById(id);}else{kp.seekTo(0,true);kp.playVideo();}}
-function label(){btns.forEach(function(b){var on=playing&&b===cur;b.innerHTML=(on?ON:OFF)+"<span>"+(on?"Lied aus":"Lied „"+b._s.n+"“")+"</span>";b.setAttribute("aria-label",on?"Lied ausschalten":"Lied abspielen");});}
+function label(){btns.forEach(function(b){var on=playing&&b===cur;b.dataset.on=on?"1":"";b.innerHTML=(on?ON:OFF)+"<span>"+(on?"Lied aus":"Lied „"+b._s.n+"“")+"</span>";b.setAttribute("aria-label",on?"Lied ausschalten":"Lied abspielen");});}
 label();
 function init(){if(!(window.YT&&YT.Player)){return setTimeout(init,300);}
  kp=new YT.Player("kid-player",{host:"https://www.youtube-nocookie.com",videoId:ID,playerVars:{loop:1,playlist:ID,controls:1,rel:0,playsinline:1},events:{
@@ -807,7 +809,7 @@ P.insertAdjacentHTML('beforeend',sp);
 var mob=matchMedia('(max-width:600px)');
 function resize(on){if(!mob.matches){P.classList.toggle('wide',on);return;}var h1=P.offsetHeight;P.classList.toggle('wide',on);var h2=P.offsetHeight;P.style.height=h1+'px';P.style.aspectRatio='auto';P.offsetHeight;P.style.transition='height .9s cubic-bezier(.2,.7,.2,1),border-radius 1s .6s';P.style.height=h2+'px';setTimeout(function(){P.style.height='';P.style.aspectRatio='';P.style.transition='';},950);}
 function snd(){var m=V.muted;S.setAttribute('aria-label',m?'Ton an':'Ton aus');W.style.display=m?'none':'';}
-function open(){if(P.classList.contains('open'))return;var mb=document.getElementById('mp-btn');if(mb&&mb.textContent.indexOf('pausieren')>-1)mb.click();
+function open(){if(P.classList.contains('open'))return;var mb=document.getElementById('mp-btn');if(mb&&mb.dataset.on)mb.click();
  V.currentTime=0;V.muted=false;var pr=V.play();if(pr&&pr.catch)pr.catch(function(){V.muted=true;V.play();snd();});snd();
  P.classList.add('open');P.setAttribute('aria-label','Familienvideo');C.hidden=false;setTimeout(function(){resize(true);},1100);}
 function close(){V.pause();P.classList.remove('open');P.setAttribute('aria-label','Tür öffnen und Familienvideo abspielen');C.hidden=true;resize(false);}
@@ -828,7 +830,7 @@ var box=document.getElementById('song-box'),sp=null,ready=false,playing=false,wa
 var ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 var OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
 function label(){btns.forEach(function(b){var on=playing&&b===cur;b.innerHTML=(on?ON:OFF)+'<span>'+(on?'Song aus':'Song abspielen')+'</span>';b.setAttribute('aria-label',on?'Song ausschalten':'Song abspielen');});}
-function stopOthers(){var mb=document.getElementById('mp-btn');if(mb&&mb.textContent.indexOf('pausieren')>-1)mb.click();document.querySelectorAll('#kids .ksnd').forEach(function(k){if(k.textContent.indexOf('aus')>-1)k.click();});}
+function stopOthers(){var mb=document.getElementById('mp-btn');if(mb&&mb.dataset.on)mb.click();document.querySelectorAll('#kids .ksnd').forEach(function(k){if(k.dataset.on)k.click();});}
 function start(b){cur=b;want=b.dataset.yt;box.classList.add('open');if(ready){sp.loadVideoById(want);}}
 document.querySelectorAll('.book').forEach(function(a){var h=a.querySelector('h3'),st=a.querySelector('.stage');if(!h||!st)return;var id=SONGS[h.textContent.trim()];if(!id)return;
  var b=document.createElement('button');b.type='button';b.className='ksnd song';b.dataset.yt=id;st.style.position='relative';st.appendChild(b);btns.push(b);
